@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cat-flagships",
+    "slug": "flagships",
+    "name": "Flagship Phones",
+    "description": "Top-tier pro smartphones"
+  },
+  {
+    "id": "cat-smartphones",
+    "slug": "smartphones",
+    "name": "Smartphones",
+    "description": "Everyday unlocked smartphones"
+  },
+  {
+    "id": "cat-foldables",
+    "slug": "foldables",
+    "name": "Foldable Phones",
+    "description": "Next-gen folding & flip devices"
+  },
+  {
+    "id": "cat-budget",
+    "slug": "budget",
+    "name": "Budget & Value",
+    "description": "High-value everyday phones"
+  },
+  {
+    "id": "cat-accessories",
+    "slug": "accessories",
+    "name": "Audio & Accessories",
+    "description": "Earbuds, chargers, and gear"
+  }
+]

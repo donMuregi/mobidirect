@@ -1,0 +1,122 @@
+export type ProductCategory = string;
+
+export interface Category {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+}
+
+export interface ProductVariation {
+  id: string;
+  sku: string;
+  colorName: string;
+  colorHex: string;
+  storage: string;
+  price: number;
+  salePrice?: number;
+  stock: number;
+  image: string;
+}
+
+export interface ProductSpecs {
+  display: string;
+  chip: string;
+  camera: string;
+  battery: string;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string;
+  category: ProductCategory;
+  description: string;
+  longDescription?: string;
+  specs: ProductSpecs;
+  rating: number;
+  reviewCount: number;
+  isOnSale: boolean;
+  saleBadge?: string;
+  saleEndsAt?: string;
+  isFeatured: boolean;
+  isBestseller: boolean;
+  isHotDeal?: boolean;
+  soldCount?: number;
+  variations: ProductVariation[];
+  createdAt: string;
+}
+
+export interface CartItem {
+  productId: string;
+  slug: string;
+  name: string;
+  brand: string;
+  variationId: string;
+  sku: string;
+  colorName: string;
+  colorHex: string;
+  storage: string;
+  image: string;
+  unitPrice: number;
+  originalPrice?: number;
+  quantity: number;
+  maxStock: number;
+}
+
+export interface OrderCustomer {
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  country: string;
+  postalCode: string;
+}
+
+export type OrderStatus = 'Processing' | 'Confirmed' | 'Shipped' | 'Delivered';
+
+export interface Order {
+  id: string;
+  orderNumber: string;
+  customer: OrderCustomer;
+  paymentMethod: 'card' | 'mpesa' | 'cod';
+  items: CartItem[];
+  subtotal: number;
+  shipping: number;
+  discount: number;
+  total: number;
+  status: OrderStatus;
+  createdAt: string;
+}
+
+export function getProductPriceRange(product: Product) {
+  const activePrices = product.variations.map((v) =>
+    product.isOnSale && v.salePrice && v.salePrice < v.price ? v.salePrice : v.price
+  );
+  const originalPrices = product.variations.map((v) => v.price);
+  const minPrice = Math.min(...activePrices);
+  const maxPrice = Math.max(...activePrices);
+  const minOriginal = Math.min(...originalPrices);
+  const hasDiscount = product.isOnSale && minPrice < minOriginal;
+  const discountPercent = hasDiscount
+    ? Math.round(((minOriginal - minPrice) / minOriginal) * 100)
+    : 0;
+
+  return { minPrice, maxPrice, minOriginal, hasDiscount, discountPercent };
+}
+
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+  }).format(amount);
+}
+
+export const WHATSAPP_NUMBER = '254700000000';
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

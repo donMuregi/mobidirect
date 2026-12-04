@@ -1,0 +1,502 @@
+[
+  {
+    "id": "prod-iphone-17-pro",
+    "slug": "apple-iphone-17-pro",
+    "name": "Apple iPhone 17 Pro",
+    "brand": "Apple",
+    "category": "flagships",
+    "description": "Forged in aerospace-grade titanium with the next-gen A19 Pro chip, pro-level 48MP Fusion triple camera system, and all-day battery life.",
+    "specs": {
+      "display": "6.3\" Super Retina XDR 120Hz",
+      "chip": "Apple A19 Pro (3nm)",
+      "camera": "48MP Main + 48MP Ultra Wide + 5x Telephoto",
+      "battery": "4,450 mAh · 45W Fast Charge"
+    },
+    "rating": 5,
+    "reviewCount": 342,
+    "isOnSale": true,
+    "saleBadge": "Flash Deal",
+    "saleEndsAt": "2026-12-06T22:07:48.158Z",
+    "isFeatured": true,
+    "isBestseller": true,
+    "soldCount": 84,
+    "variations": [
+      {
+        "id": "var-ip17p-or-256",
+        "sku": "MD-IP17P-OR-256",
+        "colorName": "Cosmic Orange",
+        "colorHex": "#E85D24",
+        "storage": "256GB",
+        "price": 1199,
+        "salePrice": 1099,
+        "stock": 14,
+        "image": "/images/products/iphone-17-pro-orange.jpg"
+      },
+      {
+        "id": "var-ip17p-or-512",
+        "sku": "MD-IP17P-OR-512",
+        "colorName": "Cosmic Orange",
+        "colorHex": "#E85D24",
+        "storage": "512GB",
+        "price": 1399,
+        "salePrice": 1279,
+        "stock": 9,
+        "image": "/images/products/iphone-17-pro-orange.jpg"
+      },
+      {
+        "id": "var-ip17p-ti-256",
+        "sku": "MD-IP17P-TI-256",
+        "colorName": "Natural Titanium",
+        "colorHex": "#A7A49E",
+        "storage": "256GB",
+        "price": 1199,
+        "salePrice": 1099,
+        "stock": 22,
+        "image": "/images/products/iphone-17-pro-titanium.jpg"
+      },
+      {
+        "id": "var-ip17p-ti-1tb",
+        "sku": "MD-IP17P-TI-1TB",
+        "colorName": "Natural Titanium",
+        "colorHex": "#A7A49E",
+        "storage": "1TB",
+        "price": 1599,
+        "salePrice": 1469,
+        "stock": 5,
+        "image": "/images/products/iphone-17-pro-titanium.jpg"
+      }
+    ],
+    "createdAt": "2026-11-10T09:00:00Z"
+  },
+  {
+    "id": "prod-iphone-17-pro-max",
+    "slug": "apple-iphone-17-pro-max",
+    "name": "Apple iPhone 17 Pro Max",
+    "brand": "Apple",
+    "category": "flagships",
+    "description": "The ultimate iPhone experience with an expansive 6.9-inch ProMotion OLED display, studio-grade 4K120 Dolby Vision video, and titanium durability.",
+    "specs": {
+      "display": "6.9\" Super Retina XDR 120Hz",
+      "chip": "Apple A19 Pro (3nm)",
+      "camera": "48MP Triple Pro + 5x Optical Zoom",
+      "battery": "5,020 mAh · MagSafe 25W"
+    },
+    "rating": 5,
+    "reviewCount": 289,
+    "isOnSale": false,
+    "isFeatured": true,
+    "isBestseller": true,
+    "variations": [
+      {
+        "id": "var-ip17pm-ti-256",
+        "sku": "MD-IP17PM-TI-256",
+        "colorName": "Natural Titanium",
+        "colorHex": "#9C9991",
+        "storage": "256GB",
+        "price": 1299,
+        "stock": 19,
+        "image": "/images/products/iphone-17-pro-titanium.jpg"
+      },
+      {
+        "id": "var-ip17pm-ti-512",
+        "sku": "MD-IP17PM-TI-512",
+        "colorName": "Natural Titanium",
+        "colorHex": "#9C9991",
+        "storage": "512GB",
+        "price": 1499,
+        "stock": 12,
+        "image": "/images/products/iphone-17-pro-titanium.jpg"
+      },
+      {
+        "id": "var-ip17pm-or-512",
+        "sku": "MD-IP17PM-OR-512",
+        "colorName": "Cosmic Orange",
+        "colorHex": "#E85D24",
+        "storage": "512GB",
+        "price": 1499,
+        "stock": 7,
+        "image": "/images/products/iphone-17-pro-orange.jpg"
+      }
+    ],
+    "createdAt": "2026-11-12T09:00:00Z"
+  },
+  {
+    "id": "prod-galaxy-z-fold-7",
+    "slug": "samsung-galaxy-z-fold-7",
+    "name": "Samsung Galaxy Z Fold 7",
+    "brand": "Samsung",
+    "category": "foldables",
+    "description": "Ultra-thin precision hinge meets a breathtaking 7.8-inch Dynamic AMOLED 2X inner canvas. Built for multitasking, Galaxy AI, and desktop-class productivity.",
+    "specs": {
+      "display": "7.8\" Inner + 6.4\" Cover AMOLED 120Hz",
+      "chip": "Snapdragon 8 Elite for Galaxy",
+      "camera": "200MP Wide + 12MP Ultra Wide + 3x Tele",
+      "battery": "4,800 mAh · 45W Super Fast Charge"
+    },
+    "rating": 4.9,
+    "reviewCount": 164,
+    "isOnSale": true,
+    "saleBadge": "Save $250",
+    "saleEndsAt": "2026-12-08T22:07:48.158Z",
+    "isFeatured": true,
+    "isBestseller": true,
+    "soldCount": 62,
+    "variations": [
+      {
+        "id": "var-zf7-nv-256",
+        "sku": "MD-ZF7-NV-256",
+        "colorName": "Deep Navy",
+        "colorHex": "#0F294A",
+        "storage": "256GB",
+        "price": 1899,
+        "salePrice": 1649,
+        "stock": 11,
+        "image": "/images/products/galaxy-z-fold-7.jpg"
+      },
+      {
+        "id": "var-zf7-nv-512",
+        "sku": "MD-ZF7-NV-512",
+        "colorName": "Deep Navy",
+        "colorHex": "#0F294A",
+        "storage": "512GB",
+        "price": 2019,
+        "salePrice": 1769,
+        "stock": 8,
+        "image": "/images/products/galaxy-z-fold-7.jpg"
+      },
+      {
+        "id": "var-zf7-sl-512",
+        "sku": "MD-ZF7-SL-512",
+        "colorName": "Silver Shadow",
+        "colorHex": "#C5C9CE",
+        "storage": "512GB",
+        "price": 2019,
+        "salePrice": 1799,
+        "stock": 6,
+        "image": "/images/products/galaxy-z-fold-7.jpg"
+      }
+    ],
+    "createdAt": "2026-11-15T09:00:00Z"
+  },
+  {
+    "id": "prod-pixel-10-pro",
+    "slug": "google-pixel-10-pro",
+    "name": "Google Pixel 10 Pro",
+    "brand": "Google",
+    "category": "flagships",
+    "description": "Powered by Google Tensor G5 with Gemini built in. Capture astonishing portraits and nightscapes with the signature pro camera visor and 7 years of OS updates.",
+    "specs": {
+      "display": "6.3\" Super Actua LTPO 120Hz",
+      "chip": "Google Tensor G5 (TSMC 3nm)",
+      "camera": "50MP Main + 48MP Ultra Wide + 48MP 5x",
+      "battery": "4,850 mAh · 37W Fast Charge"
+    },
+    "rating": 4.9,
+    "reviewCount": 218,
+    "isOnSale": true,
+    "saleBadge": "-15% Off",
+    "saleEndsAt": "2026-12-06T22:07:48.158Z",
+    "isFeatured": true,
+    "isBestseller": true,
+    "soldCount": 73,
+    "variations": [
+      {
+        "id": "var-px10p-pr-128",
+        "sku": "MD-PX10P-PR-128",
+        "colorName": "Porcelain",
+        "colorHex": "#ECEAE4",
+        "storage": "128GB",
+        "price": 999,
+        "salePrice": 849,
+        "stock": 20,
+        "image": "/images/products/pixel-10-pro.jpg"
+      },
+      {
+        "id": "var-px10p-pr-256",
+        "sku": "MD-PX10P-PR-256",
+        "colorName": "Porcelain",
+        "colorHex": "#ECEAE4",
+        "storage": "256GB",
+        "price": 1099,
+        "salePrice": 939,
+        "stock": 15,
+        "image": "/images/products/pixel-10-pro.jpg"
+      },
+      {
+        "id": "var-px10p-ob-256",
+        "sku": "MD-PX10P-OB-256",
+        "colorName": "Obsidian",
+        "colorHex": "#1F242D",
+        "storage": "256GB",
+        "price": 1099,
+        "salePrice": 939,
+        "stock": 18,
+        "image": "/images/products/pixel-10-pro.jpg"
+      }
+    ],
+    "createdAt": "2026-11-18T09:00:00Z"
+  },
+  {
+    "id": "prod-nothing-phone-3",
+    "slug": "nothing-phone-3",
+    "name": "Nothing Phone (3)",
+    "brand": "Nothing",
+    "category": "smartphones",
+    "description": "Iconic transparent industrial design with the evolved Glyph Interface, silky 120Hz OLED display, and bloat-free Nothing OS 3.5.",
+    "specs": {
+      "display": "6.7\" Flexible LTPO AMOLED 120Hz",
+      "chip": "Snapdragon 8s Gen 4",
+      "camera": "50MP Dual Sony Sensor + OIS",
+      "battery": "5,200 mAh · 65W Fast Charge"
+    },
+    "rating": 4.8,
+    "reviewCount": 147,
+    "isOnSale": true,
+    "saleBadge": "Limited Offer",
+    "saleEndsAt": "2026-12-08T22:07:48.158Z",
+    "isFeatured": false,
+    "isBestseller": true,
+    "soldCount": 91,
+    "variations": [
+      {
+        "id": "var-np3-gr-128",
+        "sku": "MD-NP3-GR-128",
+        "colorName": "Dark Graphite",
+        "colorHex": "#2C2F36",
+        "storage": "128GB",
+        "price": 699,
+        "salePrice": 599,
+        "stock": 25,
+        "image": "/images/products/nothing-phone-3.jpg"
+      },
+      {
+        "id": "var-np3-gr-256",
+        "sku": "MD-NP3-GR-256",
+        "colorName": "Dark Graphite",
+        "colorHex": "#2C2F36",
+        "storage": "256GB",
+        "price": 779,
+        "salePrice": 669,
+        "stock": 16,
+        "image": "/images/products/nothing-phone-3.jpg"
+      },
+      {
+        "id": "var-np3-wh-256",
+        "sku": "MD-NP3-WH-256",
+        "colorName": "Pure White",
+        "colorHex": "#F3F4F6",
+        "storage": "256GB",
+        "price": 779,
+        "salePrice": 669,
+        "stock": 10,
+        "image": "/images/products/nothing-phone-3.jpg"
+      }
+    ],
+    "createdAt": "2026-11-20T09:00:00Z"
+  },
+  {
+    "id": "prod-iphone-17",
+    "slug": "apple-iphone-17",
+    "name": "Apple iPhone 17",
+    "brand": "Apple",
+    "category": "smartphones",
+    "description": "Refined aluminum design with Ceramic Shield, vibrant 120Hz display, and a 48MP Dual Fusion camera system built for everyday brilliance.",
+    "specs": {
+      "display": "6.3\" Super Retina XDR 120Hz",
+      "chip": "Apple A19",
+      "camera": "48MP Main + 12MP Ultra Wide",
+      "battery": "4,100 mAh · MagSafe"
+    },
+    "rating": 4.9,
+    "reviewCount": 412,
+    "isOnSale": false,
+    "isFeatured": false,
+    "isBestseller": true,
+    "variations": [
+      {
+        "id": "var-ip17-bl-128",
+        "sku": "MD-IP17-BL-128",
+        "colorName": "Glacier Blue",
+        "colorHex": "#A7CBE8",
+        "storage": "128GB",
+        "price": 799,
+        "stock": 30,
+        "image": "/images/products/iphone-17-blue.jpg"
+      },
+      {
+        "id": "var-ip17-bl-256",
+        "sku": "MD-IP17-BL-256",
+        "colorName": "Glacier Blue",
+        "colorHex": "#A7CBE8",
+        "storage": "256GB",
+        "price": 899,
+        "stock": 22,
+        "image": "/images/products/iphone-17-blue.jpg"
+      },
+      {
+        "id": "var-ip17-or-256",
+        "sku": "MD-IP17-OR-256",
+        "colorName": "Sunset Coral",
+        "colorHex": "#F06A3E",
+        "storage": "256GB",
+        "price": 899,
+        "stock": 14,
+        "image": "/images/products/iphone-17-pro-orange.jpg"
+      }
+    ],
+    "createdAt": "2026-11-22T09:00:00Z"
+  },
+  {
+    "id": "prod-galaxy-s25-ultra",
+    "slug": "samsung-galaxy-s25-ultra",
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "category": "flagships",
+    "description": "Titanium armor frame with integrated S Pen, 200MP pro-grade zoom camera, anti-reflective Gorilla Armor 2 display, and next-gen Galaxy AI.",
+    "specs": {
+      "display": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "chip": "Snapdragon 8 Elite for Galaxy",
+      "camera": "200MP Main + 50MP 5x + 50MP Ultra Wide",
+      "battery": "5,000 mAh · 45W Fast Charge"
+    },
+    "rating": 5,
+    "reviewCount": 276,
+    "isOnSale": true,
+    "saleBadge": "Hot Deal",
+    "saleEndsAt": "2026-12-06T22:07:48.158Z",
+    "isFeatured": true,
+    "isBestseller": true,
+    "soldCount": 79,
+    "variations": [
+      {
+        "id": "var-s25u-nv-256",
+        "sku": "MD-S25U-NV-256",
+        "colorName": "Titanium Navy",
+        "colorHex": "#152B49",
+        "storage": "256GB",
+        "price": 1299,
+        "salePrice": 1149,
+        "stock": 17,
+        "image": "/images/products/galaxy-s25-ultra.jpg"
+      },
+      {
+        "id": "var-s25u-nv-512",
+        "sku": "MD-S25U-NV-512",
+        "colorName": "Titanium Navy",
+        "colorHex": "#152B49",
+        "storage": "512GB",
+        "price": 1419,
+        "salePrice": 1269,
+        "stock": 11,
+        "image": "/images/products/galaxy-s25-ultra.jpg"
+      },
+      {
+        "id": "var-s25u-ti-512",
+        "sku": "MD-S25U-TI-512",
+        "colorName": "Titanium Silver",
+        "colorHex": "#B6B9BE",
+        "storage": "512GB",
+        "price": 1419,
+        "salePrice": 1269,
+        "stock": 9,
+        "image": "/images/products/iphone-17-pro-titanium.jpg"
+      }
+    ],
+    "createdAt": "2026-11-23T09:00:00Z"
+  },
+  {
+    "id": "prod-pixel-10a",
+    "slug": "google-pixel-10a",
+    "name": "Google Pixel 10a",
+    "brand": "Google",
+    "category": "budget",
+    "description": "Flagship AI smarts and Google camera magic at an unbeatable everyday price. Crisp OLED screen, IP67 water resistance, and multi-day battery.",
+    "specs": {
+      "display": "6.1\" Actua OLED 120Hz",
+      "chip": "Google Tensor G4",
+      "camera": "64MP Main + 13MP Ultra Wide",
+      "battery": "4,700 mAh · Wireless Charging"
+    },
+    "rating": 4.8,
+    "reviewCount": 193,
+    "isOnSale": true,
+    "saleBadge": "Best Value",
+    "saleEndsAt": "2026-12-08T22:07:48.158Z",
+    "isFeatured": false,
+    "isBestseller": false,
+    "soldCount": 88,
+    "variations": [
+      {
+        "id": "var-px10a-pr-128",
+        "sku": "MD-PX10A-PR-128",
+        "colorName": "Porcelain",
+        "colorHex": "#ECEAE4",
+        "storage": "128GB",
+        "price": 499,
+        "salePrice": 429,
+        "stock": 34,
+        "image": "/images/products/pixel-10-pro.jpg"
+      },
+      {
+        "id": "var-px10a-pr-256",
+        "sku": "MD-PX10A-PR-256",
+        "colorName": "Porcelain",
+        "colorHex": "#ECEAE4",
+        "storage": "256GB",
+        "price": 559,
+        "salePrice": 489,
+        "stock": 19,
+        "image": "/images/products/pixel-10-pro.jpg"
+      }
+    ],
+    "createdAt": "2026-11-24T09:00:00Z"
+  },
+  {
+    "id": "prod-mobipods-pro-anc",
+    "slug": "mobipods-pro-anc-earbuds",
+    "name": "MobiPods Pro ANC",
+    "brand": "MobiDirect",
+    "category": "accessories",
+    "description": "Studio-tuned wireless earbuds with adaptive 48dB active noise cancellation, spatial audio, and 36-hour USB-C + MagSafe charging case.",
+    "specs": {
+      "display": "LED Battery Ring Indicator",
+      "chip": "Dual-Core Low-Latency Audio DSP",
+      "camera": "6-Mic AI Clear Voice Pickup",
+      "battery": "36 Hours Total · 10-Min Quick Charge"
+    },
+    "rating": 5,
+    "reviewCount": 128,
+    "isOnSale": true,
+    "saleBadge": "25% Off Today",
+    "saleEndsAt": "2026-12-06T22:07:48.158Z",
+    "isFeatured": true,
+    "isBestseller": true,
+    "isHotDeal": true,
+    "soldCount": 95,
+    "variations": [
+      {
+        "id": "var-mpods-bk-std",
+        "sku": "MD-PODS-BK",
+        "colorName": "Matte Obsidian",
+        "colorHex": "#181A1F",
+        "storage": "Standard Edition",
+        "price": 249,
+        "salePrice": 186,
+        "stock": 42,
+        "image": "/images/products/hot-deal-buds.jpg"
+      },
+      {
+        "id": "var-mpods-sv-std",
+        "sku": "MD-PODS-SV",
+        "colorName": "Brushed Silver",
+        "colorHex": "#C4C8CE",
+        "storage": "Standard Edition",
+        "price": 249,
+        "salePrice": 186,
+        "stock": 28,
+        "image": "/images/products/hot-deal-buds.jpg"
+      }
+    ],
+    "createdAt": "2026-11-25T09:00:00Z"
+  }
+]
