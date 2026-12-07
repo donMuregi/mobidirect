@@ -122,6 +122,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             colorName: variation.colorName,
             colorHex: variation.colorHex,
             storage: variation.storage,
+            ram: variation.ram,
             image: variation.image,
             unitPrice,
             originalPrice,

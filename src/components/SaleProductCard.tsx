@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Flame, Heart, ShoppingCart, Star, Check, Zap } from 'lucide-react';
+import { Flame, Heart, ShoppingCart, Check } from 'lucide-react';
 import { Product, formatCurrency, buildWhatsAppUrl } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -41,10 +41,6 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
       : Math.round(activeVariation.price * 0.88);
   const savings = activeVariation.price - salePrice;
   const discountPct = Math.round((savings / activeVariation.price) * 100);
-
-  const totalStock = product.variations.reduce((s, v) => s + v.stock, 0);
-  const soldCount = product.soldCount || 45;
-  const progressPct = Math.min(92, Math.max(25, Math.round((soldCount / (soldCount + totalStock)) * 100)));
   const isWishlisted = wishlist.includes(product.id);
 
   const handleQuickAdd = () => {
@@ -86,19 +82,11 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
           alt={product.name}
           className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute bottom-1 right-1 inline-flex items-center gap-1 rounded-full bg-[#003B73] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
-          <Zap className="h-3 w-3 fill-[#00AEEF] text-[#00AEEF]" />
-          Save {formatCurrency(savings)}
-        </span>
       </Link>
 
-      {/* Brand + Rating */}
+      {/* Brand */}
       <div className="mb-1 flex items-center justify-between text-xs">
         <span className="font-semibold text-[#003B73]">{product.brand}</span>
-        <span className="inline-flex items-center gap-1 font-semibold text-slate-600">
-          {product.rating.toFixed(1)}
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-        </span>
       </div>
 
       {/* Title */}
@@ -131,22 +119,6 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
           })}
         </div>
         <span className="text-[11px] font-semibold text-slate-500">{activeVariation.storage}</span>
-      </div>
-
-      {/* Stock Progress Bar */}
-      <div className="mb-3.5">
-        <div className="mb-1 flex items-center justify-between text-[11px] font-medium">
-          <span className="text-slate-500">
-            Claimed: <strong className="text-slate-700">{progressPct}%</strong>
-          </span>
-          <span className="font-semibold text-[#E84C0E]">Only {activeVariation.stock} left</span>
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#E84C0E] to-[#FF9E2C]"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
       </div>
 
       {/* Price + Add to Cart Button */}

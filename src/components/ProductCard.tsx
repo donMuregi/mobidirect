@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Heart, ShoppingCart, Star, ArrowLeftRight, Check } from 'lucide-react';
+import { Heart, ShoppingCart, ArrowLeftRight, Check } from 'lucide-react';
 import { Product, formatCurrency, buildWhatsAppUrl } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -114,14 +114,10 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </Link>
 
-      {/* Category & Rating Row */}
+      {/* Category Label */}
       <div className="mb-1 flex items-center justify-between text-xs">
         <span className="font-medium capitalize text-slate-400">
           {product.category === 'flagships' ? 'Smartphones' : product.category}
-        </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-slate-600">
-          {product.rating.toFixed(1)}
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
         </span>
       </div>
 

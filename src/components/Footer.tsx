@@ -14,8 +14,8 @@ export function Footer() {
               <Truck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900">Free Express Delivery</p>
-              <p className="text-xs text-slate-500">On all orders over $500</p>
+              <p className="text-sm font-bold text-slate-900">Fast Nationwide Delivery</p>
+              <p className="text-xs text-slate-500">Same-day dispatch in Nairobi</p>
             </div>
           </div>
           <div className="flex items-center gap-3.5">
@@ -74,7 +74,6 @@ export function Footer() {
             <li><Link href="/cart" className="hover:text-[#E84C0E]">Shopping Cart</Link></li>
             <li><Link href="/checkout" className="hover:text-[#E84C0E]">Checkout & Payments</Link></li>
             <li><Link href="/shop?sale=true" className="hover:text-[#E84C0E]">Flash Sales & Discounts</Link></li>
-            <li><Link href="/admin" className="hover:text-[#E84C0E]">Admin Product Backend</Link></li>
           </ul>
         </div>
 

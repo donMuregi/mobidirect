@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readCategories, writeCategories } from '@/lib/db';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { Category } from '@/lib/types';
 
 export async function GET() {
@@ -8,6 +9,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const name = String(body.name || '').trim();

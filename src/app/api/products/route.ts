@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readProducts, writeProducts } from '@/lib/db';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { Product } from '@/lib/types';
 
 export async function GET(request: NextRequest) {
@@ -34,6 +35,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const products = readProducts();
@@ -86,6 +90,7 @@ export async function POST(request: NextRequest) {
             colorName?: string;
             colorHex?: string;
             storage?: string;
+            ram?: string;
             price?: number;
             salePrice?: number;
             stock?: number;
@@ -98,6 +103,7 @@ export async function POST(request: NextRequest) {
           colorName: v.colorName || 'Titanium',
           colorHex: v.colorHex || '#1F2937',
           storage: v.storage || '256GB',
+          ram: v.ram || '8GB',
           price: Number(v.price) || 799,
           salePrice: v.salePrice ? Number(v.salePrice) : undefined,
           stock: Number(v.stock ?? 10),

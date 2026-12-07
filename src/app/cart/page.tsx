@@ -11,7 +11,7 @@ export default function CartPage() {
   const [promoInput, setPromoInput] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
 
-  const shipping = cartSubtotal === 0 || cartSubtotal >= 500 ? 0 : 19;
+  const shipping = cartSubtotal === 0 || cartSubtotal >= 50000 ? 0 : 500;
   const discount = promoApplied ? Math.round(cartSubtotal * 0.1) : 0;
   const total = Math.max(0, cartSubtotal + shipping - discount);
 

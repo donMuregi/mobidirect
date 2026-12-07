@@ -7,12 +7,57 @@ export interface Category {
   description?: string;
 }
 
+export interface HeroSlide {
+  id: string;
+  tabLabel: string;
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  ctaHref: string;
+  image: string;
+  bgClass?: string;
+}
+
+export interface PromoBanner {
+  enabled: boolean;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  ctaHref: string;
+  image: string;
+  theme: 'navy' | 'orange' | 'light';
+}
+
+export interface PromoCard {
+  id: string;
+  badgeText: string;
+  badgeColor: 'blue' | 'red' | 'green' | 'orange';
+  title: string;
+  subtitle: string;
+  image: string;
+  href: string;
+  theme: 'dark-navy' | 'light-gray' | 'soft-blue' | 'obsidian' | 'soft-orange';
+}
+
+export interface HomepageSettings {
+  heroSlides: HeroSlide[];
+  sidebarCategorySlugs: string[];
+  promoCards: PromoCard[];
+  hotDealProductIds: string[];
+  hotDealBadgeText: string;
+  bestsellerProductIds: string[];
+  flashSaleProductIds: string[];
+  promoBanner: PromoBanner;
+}
+
 export interface ProductVariation {
   id: string;
   sku: string;
   colorName: string;
   colorHex: string;
   storage: string;
+  ram?: string;
   price: number;
   salePrice?: number;
   stock: number;
@@ -58,6 +103,7 @@ export interface CartItem {
   colorName: string;
   colorHex: string;
   storage: string;
+  ram?: string;
   image: string;
   unitPrice: number;
   originalPrice?: number;
@@ -108,11 +154,11 @@ export function getProductPriceRange(product: Product) {
 }
 
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
+  const formatted = new Intl.NumberFormat('en-KE', {
     minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount);
+  return `KSH ${formatted}`;
 }
 
 export const WHATSAPP_NUMBER = '254700000000';

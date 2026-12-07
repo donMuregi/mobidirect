@@ -162,7 +162,6 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>

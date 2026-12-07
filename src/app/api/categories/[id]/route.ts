@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readCategories, writeCategories, readProducts, writeProducts } from '@/lib/db';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
 export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { id } = await context.params;
     const body = await request.json();
@@ -59,6 +63,9 @@ export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   const { id } = await context.params;
   const categories = readCategories();
   const filtered = categories.filter((c) => c.id !== id && c.slug !== id);

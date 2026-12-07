@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Plus,
   Trash2,
@@ -16,9 +17,11 @@ import {
   Search,
   Pencil,
   FolderKanban,
+  LogOut,
 } from 'lucide-react';
 import {
   Category,
+  HomepageSettings,
   Order,
   OrderStatus,
   Product,
@@ -26,11 +29,13 @@ import {
   getProductPriceRange,
 } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
+import { HomepageSettingsManager } from './HomepageSettingsManager';
 
 interface AdminDashboardProps {
   initialProducts: Product[];
   initialOrders: Order[];
   initialCategories: Category[];
+  initialHomepageSettings: HomepageSettings;
 }
 
 const IMAGE_PRESETS = [
@@ -50,6 +55,7 @@ interface DraftVariation {
   colorName: string;
   colorHex: string;
   storage: string;
+  ram: string;
   price: string;
   salePrice: string;
   stock: string;
@@ -60,6 +66,7 @@ const EMPTY_VARIATION: DraftVariation = {
   colorName: 'Midnight Navy',
   colorHex: '#003B73',
   storage: '256GB',
+  ram: '8GB',
   price: '999',
   salePrice: '',
   stock: '15',
@@ -70,12 +77,14 @@ export function AdminDashboard({
   initialProducts,
   initialOrders,
   initialCategories,
+  initialHomepageSettings,
 }: AdminDashboardProps) {
+  const router = useRouter();
   const { showToast } = useStore();
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [orders, setOrders] = useState<Order[]>(initialOrders);
   const [categories, setCategories] = useState<Category[]>(initialCategories);
-  const [activeTab, setActiveTab] = useState<'products' | 'categories' | 'orders'>('products');
+  const [activeTab, setActiveTab] = useState<'products' | 'categories' | 'homepage' | 'orders'>('products');
   const [search, setSearch] = useState('');
 
   // Product Form State (shared between Add & Edit)
@@ -157,6 +166,7 @@ export function AdminDashboard({
         colorName: v.colorName,
         colorHex: v.colorHex,
         storage: v.storage,
+        ram: v.ram || '8GB',
         price: String(v.price),
         salePrice: v.salePrice ? String(v.salePrice) : '',
         stock: String(v.stock),
@@ -220,6 +230,7 @@ export function AdminDashboard({
         colorName: v.colorName,
         colorHex: v.colorHex,
         storage: v.storage,
+        ram: v.ram || '8GB',
         price: Number(v.price) || 799,
         salePrice: v.salePrice ? Number(v.salePrice) : undefined,
         stock: Number(v.stock) || 0,
@@ -406,6 +417,13 @@ export function AdminDashboard({
     return categories.find((c) => c.slug === slug)?.name || slug;
   };
 
+  const handleLogout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    showToast('Signed out of Admin Portal', 'info');
+    router.push('/admin/login');
+    router.refresh();
+  };
+
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6">
       {/* Header */}
@@ -422,21 +440,32 @@ export function AdminDashboard({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (showProductForm) {
-              resetProductForm();
-              setShowProductForm(false);
-            } else {
-              openAddProductForm();
-            }
-          }}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E84C0E] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-colors hover:bg-[#D04109]"
-        >
-          {showProductForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          {showProductForm ? 'Close Form' : 'Add New Product'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (showProductForm) {
+                resetProductForm();
+                setShowProductForm(false);
+              } else {
+                openAddProductForm();
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E84C0E] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-colors hover:bg-[#D04109]"
+          >
+            {showProductForm ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+            {showProductForm ? 'Close Form' : 'Add New Product'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
       </div>
 
       {/* KPI Cards */}
@@ -534,13 +563,13 @@ export function AdminDashboard({
             </div>
             <div className="md:col-span-3">
               <label className="mb-1 block text-xs font-bold text-slate-700">
-                Short Description
+                Short Description (Key Features — one bullet per line, e.g. &ldquo;RAM: 8GB, 12GB&rdquo;)
               </label>
               <textarea
-                rows={2}
+                rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Concise 1-2 sentence highlight shown directly under the title..."
+                placeholder={'RAM: 8GB, 12GB\nInternal Storage: 128GB, 256GB\nDisplay: 6.7 inches, Super AMOLED\nOS: Android 16\nNetwork: 5G'}
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-[#003B73]"
               />
             </div>
@@ -667,18 +696,27 @@ export function AdminDashboard({
                     </div>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Storage</label>
-                    <input
-                      required
-                      type="text"
-                      value={v.storage}
-                      onChange={(e) => updateVariation(idx, 'storage', e.target.value)}
-                      placeholder="256GB"
-                      className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
-                    />
+                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Storage & RAM</label>
+                    <div className="flex gap-1.5">
+                      <input
+                        required
+                        type="text"
+                        value={v.storage}
+                        onChange={(e) => updateVariation(idx, 'storage', e.target.value)}
+                        placeholder="256GB"
+                        className="w-1/2 rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                      />
+                      <input
+                        type="text"
+                        value={v.ram}
+                        onChange={(e) => updateVariation(idx, 'ram', e.target.value)}
+                        placeholder="8GB"
+                        className="w-1/2 rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Price ($)</label>
+                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Price (KSH)</label>
                     <input
                       required
                       type="number"
@@ -689,7 +727,7 @@ export function AdminDashboard({
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Sale Price ($)</label>
+                    <label className="mb-1 block text-[11px] font-bold text-slate-500">Sale Price (KSH)</label>
                     <input
                       type="number"
                       min="1"
@@ -789,6 +827,17 @@ export function AdminDashboard({
             }`}
           >
             Categories ({categories.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('homepage')}
+            className={`rounded-full px-5 py-2 text-xs font-bold transition-all ${
+              activeTab === 'homepage'
+                ? 'bg-[#003B73] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Homepage Settings
           </button>
           <button
             type="button"
@@ -1050,6 +1099,15 @@ export function AdminDashboard({
             </table>
           </div>
         </div>
+      )}
+
+      {/* HOMEPAGE SETTINGS TAB */}
+      {activeTab === 'homepage' && (
+        <HomepageSettingsManager
+          initialSettings={initialHomepageSettings}
+          products={products}
+          categories={categories}
+        />
       )}
 
       {/* ORDERS TABLE */}

@@ -1,0 +1,70 @@
+{
+  "heroSlides": [
+    {
+      "id": "slide-flagships",
+      "tabLabel": "iPhone 17 Pro",
+      "title": "Meet the new Flagship Series",
+      "subtitle": "Titanium precision. Pro camera clarity at every angle.",
+      "ctaText": "Buy Now",
+      "ctaHref": "/product/apple-iphone-17-pro",
+      "image": "/images/hero-flagships.jpg",
+      "bgClass": "bg-[#F2F4F7]"
+    },
+    {
+      "id": "slide-galaxy-s25",
+      "tabLabel": "Galaxy S25 Ultra",
+      "title": "Galaxy S25 Ultra Titanium",
+      "subtitle": "200MP zoom brilliance with integrated S Pen and Galaxy AI.",
+      "ctaText": "Shop Galaxy S25",
+      "ctaHref": "/product/samsung-galaxy-s25-ultra",
+      "image": "/images/products/galaxy-s25-ultra.jpg",
+      "bgClass": "bg-white"
+    },
+    {
+      "id": "slide-fold-7",
+      "tabLabel": "Galaxy Z Fold 7",
+      "title": "Unfold Next-Gen Power",
+      "subtitle": "7.8-inch Dynamic AMOLED canvas. Save $250 this week.",
+      "ctaText": "Explore Fold 7",
+      "ctaHref": "/product/samsung-galaxy-z-fold-7",
+      "image": "/images/products/galaxy-z-fold-7.jpg",
+      "bgClass": "bg-white"
+    }
+  ],
+  "hotDealProductIds": [
+    "prod-mobipods-pro-anc",
+    "prod-iphone-17-pro"
+  ],
+  "hotDealBadgeText": "Only today, 25% discount",
+  "bestsellerProductIds": [
+    "prod-iphone-17-pro",
+    "prod-iphone-17-pro-max",
+    "prod-galaxy-s25-ultra",
+    "prod-galaxy-z-fold-7",
+    "prod-pixel-10-pro",
+    "prod-iphone-17",
+    "prod-nothing-phone-3",
+    "prod-pixel-10a",
+    "prod-mobipods-pro-anc"
+  ],
+  "flashSaleProductIds": [
+    "prod-iphone-17-pro",
+    "prod-galaxy-s25-ultra",
+    "prod-galaxy-z-fold-7",
+    "prod-pixel-10-pro",
+    "prod-nothing-phone-3",
+    "prod-iphone-17-pro-max",
+    "prod-mobipods-pro-anc",
+    "prod-iphone-17"
+  ],
+  "promoBanner": {
+    "enabled": true,
+    "eyebrow": "LIMITED TIME UPGRADE OFFER",
+    "title": "Trade Up to Titanium Flagships",
+    "subtitle": "Get instant savings on unlocked Apple, Samsung, and Google Pixel flagships with 2-year official MobiDirect warranty.",
+    "ctaText": "Explore Flagship Deals",
+    "ctaHref": "/shop?category=flagships",
+    "image": "/images/hero-flagships.jpg",
+    "theme": "navy"
+  }
+}

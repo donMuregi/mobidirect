@@ -1,5 +1,5 @@
 import React from 'react';
-import { readCategories, readProducts } from '@/lib/db';
+import { readCategories, readHomepageSettings, readProducts } from '@/lib/db';
 import { HomeStorefront } from '@/components/HomeStorefront';
 
 export const dynamic = 'force-dynamic';
@@ -7,5 +7,12 @@ export const dynamic = 'force-dynamic';
 export default function HomePage() {
   const products = readProducts();
   const categories = readCategories();
-  return <HomeStorefront products={products} categories={categories} />;
+  const homepageSettings = readHomepageSettings();
+  return (
+    <HomeStorefront
+      products={products}
+      categories={categories}
+      settings={homepageSettings}
+    />
+  );
 }

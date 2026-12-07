@@ -5,61 +5,28 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Search,
-  LayoutGrid,
   Heart,
   ShoppingCart,
   ArrowLeftRight,
   ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Layers,
-  Tag,
-  Headphones,
-  ChevronDown,
   X,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useStore } from '@/context/StoreContext';
-import { Category, Product, formatCurrency, getProductPriceRange } from '@/lib/types';
-
-const DEFAULT_CATEGORIES: Category[] = [
-  { id: 'cat-flagships', slug: 'flagships', name: 'Flagship Phones' },
-  { id: 'cat-smartphones', slug: 'smartphones', name: 'Smartphones' },
-  { id: 'cat-foldables', slug: 'foldables', name: 'Foldable Phones' },
-  { id: 'cat-budget', slug: 'budget', name: 'Budget & Value' },
-  { id: 'cat-accessories', slug: 'accessories', name: 'Audio & Accessories' },
-];
+import { Product, formatCurrency, getProductPriceRange } from '@/lib/types';
 
 export function Header() {
   const router = useRouter();
   const { cartCount, wishlist, compareIds, setIsCartOpen } = useStore();
   const [query, setQuery] = useState('');
-  const [catOpen, setCatOpen] = useState(false);
-  const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
   const [results, setResults] = useState<Product[]>([]);
   const [searchFocused, setSearchFocused] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
-  const catRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!catOpen) return;
-    fetch('/api/categories')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data.categories) && data.categories.length > 0) {
-          setCategories(data.categories);
-        }
-      })
-      .catch(() => {});
-  }, [catOpen]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
         setSearchFocused(false);
-      }
-      if (catRef.current && !catRef.current.contains(e.target as Node)) {
-        setCatOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -100,7 +67,7 @@ export function Header() {
       <div className="bg-[#F6F7F9] border-b border-[#EAECEF]">
         <div className="mx-auto flex max-w-[1380px] items-center justify-between px-4 py-1.5 text-[11px] font-medium text-slate-600 sm:px-6">
           <p className="tracking-wide uppercase">
-            FREE EXPRESS SHIPPING FOR ALL ORDERS OVER <strong className="text-[#003B73]">$500</strong> · 2-YEAR WARRANTY
+            FAST NATIONWIDE DELIVERY ACROSS KENYA · 2-YEAR WARRANTY
           </p>
           <div className="hidden items-center gap-5 sm:flex">
             <Link href="/shop?sale=true" className="hover:text-[#E84C0E] transition-colors">
@@ -108,13 +75,6 @@ export function Header() {
             </Link>
             <Link href="/shop" className="hover:text-[#E84C0E] transition-colors">
               All Devices
-            </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1 font-semibold text-[#003B73] hover:text-[#E84C0E] transition-colors"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Admin Portal
             </Link>
           </div>
         </div>
@@ -124,43 +84,6 @@ export function Header() {
       <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:flex-nowrap lg:gap-5">
         {/* Logo */}
         <BrandLogo />
-
-        {/* Dark Categories Pill Button */}
-        <div className="relative hidden md:block" ref={catRef}>
-          <button
-            type="button"
-            onClick={() => setCatOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#003B73] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#002C57]"
-          >
-            <LayoutGrid className="h-4 w-4 text-[#00AEEF]" />
-            <span>Categories</span>
-            <ChevronDown className={`h-3.5 w-3.5 transition-transform ${catOpen ? 'rotate-180' : ''}`} />
-          </button>
-
-          {catOpen && (
-            <div className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-[#EAECEF] bg-white p-2 shadow-xl">
-              <Link
-                href="/shop"
-                onClick={() => setCatOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-[#FFF4EF] hover:text-[#E84C0E]"
-              >
-                <Smartphone className="h-4 w-4 text-[#003B73]" />
-                <span>All Phones & Tech</span>
-              </Link>
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/shop?category=${encodeURIComponent(cat.slug)}`}
-                  onClick={() => setCatOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-[#FFF4EF] hover:text-[#E84C0E]"
-                >
-                  <Sparkles className="h-4 w-4 text-[#003B73]" />
-                  <span>{cat.name}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
 
         {/* Rounded Search Bar with Brand Orange Circular Search Button */}
         <div className="relative order-last w-full lg:order-none lg:flex-1" ref={searchRef}>
@@ -243,14 +166,6 @@ export function Header() {
             className="hidden items-center rounded-full border-2 border-[#E84C0E] px-4 py-1.5 text-xs font-bold text-[#E84C0E] transition-colors hover:bg-[#E84C0E] hover:text-white xl:inline-flex"
           >
             Discounts
-          </Link>
-
-          <Link
-            href="/admin"
-            title="Admin Product Manager"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EAECEF] bg-white text-slate-700 transition-colors hover:border-[#003B73] hover:text-[#003B73]"
-          >
-            <ShieldCheck className="h-[18px] w-[18px]" />
           </Link>
 
           <Link

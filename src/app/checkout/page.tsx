@@ -33,7 +33,7 @@ function CheckoutContent() {
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
   const isPromoValid = promoCode.trim().toUpperCase() === 'MOBI10';
-  const shipping = cartSubtotal === 0 || cartSubtotal >= 500 ? 0 : 19;
+  const shipping = cartSubtotal === 0 || cartSubtotal >= 50000 ? 0 : 500;
   const discount = isPromoValid ? Math.round(cartSubtotal * 0.1) : 0;
   const total = Math.max(0, cartSubtotal + shipping - discount);
 
@@ -126,12 +126,6 @@ function CheckoutContent() {
             >
               Continue Shopping
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 hover:border-[#003B73] hover:text-[#003B73]"
-            >
-              View in Admin Orders
             </Link>
           </div>
         </div>

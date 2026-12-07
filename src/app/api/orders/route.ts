@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readOrders, readProducts, writeOrders, writeProducts } from '@/lib/db';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { Order } from '@/lib/types';
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   const orders = readOrders();
   return NextResponse.json({ orders });
 }
