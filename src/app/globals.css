@@ -66,3 +66,20 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #9CA3AF;
 }
+
+/* Phone Finder accessibility focus & reduced motion */
+.md-finder button:focus-visible,
+.md-finder a:focus-visible,
+.md-finder input:focus-visible {
+  outline: 2px solid #E84C0E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-finder *,
+  .md-finder *::before,
+  .md-finder *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

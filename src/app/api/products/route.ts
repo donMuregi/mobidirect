@@ -71,6 +71,18 @@ export async function POST(request: NextRequest) {
         camera: body.specs?.camera || '50MP Pro Triple Camera',
         battery: body.specs?.battery || '5,000 mAh Fast Charge',
       },
+      finderSpecs: body.finderSpecs
+        ? {
+            ramGb: Number(body.finderSpecs.ramGb) || 8,
+            storageGb: Number(body.finderSpecs.storageGb) || 128,
+            batteryMah: Number(body.finderSpecs.batteryMah) || 5000,
+            mainCameraMp: Number(body.finderSpecs.mainCameraMp) || 50,
+            selfieCameraMp: Number(body.finderSpecs.selfieCameraMp) || 12,
+            has5g: Boolean(body.finderSpecs.has5g),
+            screenInches: Number(body.finderSpecs.screenInches) || 6.6,
+            performanceTier: Math.min(10, Math.max(1, Number(body.finderSpecs.performanceTier) || 3)),
+          }
+        : undefined,
       rating: Number(body.rating) || 5.0,
       reviewCount: Number(body.reviewCount) || 1,
       isOnSale: Boolean(body.isOnSale),

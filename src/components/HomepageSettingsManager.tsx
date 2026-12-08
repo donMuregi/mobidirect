@@ -702,6 +702,13 @@ export function HomepageSettingsManager({
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#003B73] text-[11px] font-extrabold text-white">
                       {idx + 1}
                     </span>
+                    {cat.image && (
+                      <img
+                        src={cat.image}
+                        alt={cat.name}
+                        className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                      />
+                    )}
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">{cat.name}</p>
                       <p className="font-mono text-[11px] text-slate-500">/{cat.slug}</p>

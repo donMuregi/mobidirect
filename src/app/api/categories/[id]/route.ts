@@ -39,6 +39,10 @@ export async function PATCH(
         body.description !== undefined
           ? String(body.description).trim() || undefined
           : existing.description,
+      image:
+        body.image !== undefined
+          ? String(body.image).trim() || undefined
+          : existing.image,
     };
 
     categories[idx] = updated;

@@ -5,6 +5,7 @@ export interface Category {
   slug: string;
   name: string;
   description?: string;
+  image?: string;
 }
 
 export interface HeroSlide {
@@ -71,6 +72,17 @@ export interface ProductSpecs {
   battery: string;
 }
 
+export interface FinderSpecs {
+  ramGb: number;
+  storageGb: number;
+  batteryMah: number;
+  mainCameraMp: number;
+  selfieCameraMp: number;
+  has5g: boolean;
+  screenInches: number;
+  performanceTier: number; // 1-10
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -80,6 +92,7 @@ export interface Product {
   description: string;
   longDescription?: string;
   specs: ProductSpecs;
+  finderSpecs?: FinderSpecs;
   rating: number;
   reviewCount: number;
   isOnSale: boolean;

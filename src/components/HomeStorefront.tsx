@@ -83,6 +83,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
     return list.map((c, idx) => ({
       label: c.name,
       href: `/shop?category=${encodeURIComponent(c.slug)}`,
+      image: c.image,
       icon: SIDEBAR_ICONS[idx % SIDEBAR_ICONS.length] || Smartphone,
     }));
   }, [categories, settings.sidebarCategorySlugs]);
@@ -127,9 +128,9 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 space-y-14 sm:space-y-16">
       {/* HERO BENTO GRID (3-Column Woodmart Layout) */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-[265px_minmax(0,1fr)_370px]">
         {/* Left: Vertical Category Sidebar */}
-        <aside className="hidden lg:col-span-3 lg:flex flex-col rounded-2xl bg-[#F6F7F9] p-4 border border-[#EAECEF]">
+        <aside className="hidden lg:flex flex-col rounded-2xl bg-[#F6F7F9] p-3 border border-[#EAECEF]">
           <nav className="flex flex-col gap-2">
             {dynamicSidebarLinks.map((cat) => {
               const Icon = cat.icon;
@@ -137,10 +138,18 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                 <Link
                   key={cat.label}
                   href={cat.href}
-                  className="group flex items-center gap-3.5 rounded-xl px-4 py-3.5 text-base font-bold text-slate-800 transition-all hover:bg-white hover:text-[#E84C0E] hover:shadow-xs"
+                  className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-[15px] font-bold leading-snug text-slate-800 transition-all hover:bg-white hover:text-[#E84C0E] hover:shadow-xs"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#003B73] shadow-2xs transition-colors group-hover:bg-[#FFF4EF] group-hover:text-[#E84C0E]">
-                    <Icon className="h-5 w-5" />
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 text-[#003B73] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    {cat.image ? (
+                      <img
+                        src={cat.image}
+                        alt={cat.label}
+                        className="h-full w-full scale-110 object-contain"
+                      />
+                    ) : (
+                      <Icon className="h-7 w-7" />
+                    )}
                   </span>
                   <span>{cat.label}</span>
                 </Link>
@@ -154,7 +163,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
           <div
             className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
               slide.bgClass || 'bg-[#F2F4F7]'
-            } p-6 sm:p-8 lg:col-span-6 min-h-[430px]`}
+            } p-6 sm:p-8 min-h-[430px]`}
           >
             <div className="relative z-10 text-center">
               <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
@@ -206,7 +215,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
         {/* Right: Hot Deals Offer Slot with Live Countdown */}
         {hotDealProduct && (
-          <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-white p-4 shadow-xs lg:col-span-3">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-white p-4 shadow-xs">
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Flame className="h-4 w-4 fill-[#E84C0E] text-[#E84C0E]" />

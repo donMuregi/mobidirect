@@ -38,6 +38,9 @@ export async function PATCH(
       id: existing.id,
       slug: existing.slug,
       specs: body.specs ? { ...existing.specs, ...body.specs } : existing.specs,
+      finderSpecs: body.finderSpecs
+        ? { ...existing.finderSpecs, ...body.finderSpecs }
+        : existing.finderSpecs,
       variations: Array.isArray(body.variations) && body.variations.length > 0
         ? body.variations
         : existing.variations,

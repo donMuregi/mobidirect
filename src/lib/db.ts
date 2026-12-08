@@ -118,11 +118,41 @@ export const SEED_HOMEPAGE_SETTINGS: HomepageSettings = {
 };
 
 export const SEED_CATEGORIES: Category[] = [
-  { id: 'cat-flagships', slug: 'flagships', name: 'Flagship Phones', description: 'Top-tier pro smartphones' },
-  { id: 'cat-smartphones', slug: 'smartphones', name: 'Smartphones', description: 'Everyday unlocked smartphones' },
-  { id: 'cat-foldables', slug: 'foldables', name: 'Foldable Phones', description: 'Next-gen folding & flip devices' },
-  { id: 'cat-budget', slug: 'budget', name: 'Budget & Value', description: 'High-value everyday phones' },
-  { id: 'cat-accessories', slug: 'accessories', name: 'Audio & Accessories', description: 'Earbuds, chargers, and gear' },
+  {
+    id: 'cat-flagships',
+    slug: 'flagships',
+    name: 'Flagship Phones',
+    description: 'Top-tier pro smartphones',
+    image: '/images/products/iphone-17-pro-orange.jpg',
+  },
+  {
+    id: 'cat-smartphones',
+    slug: 'smartphones',
+    name: 'Smartphones',
+    description: 'Everyday unlocked smartphones',
+    image: '/images/products/iphone-17-blue.jpg',
+  },
+  {
+    id: 'cat-foldables',
+    slug: 'foldables',
+    name: 'Foldable Phones',
+    description: 'Next-gen folding & flip devices',
+    image: '/images/products/galaxy-z-fold-7.jpg',
+  },
+  {
+    id: 'cat-budget',
+    slug: 'budget',
+    name: 'Budget & Value',
+    description: 'High-value everyday phones',
+    image: '/images/products/pixel-10-pro.jpg',
+  },
+  {
+    id: 'cat-accessories',
+    slug: 'accessories',
+    name: 'Audio & Accessories',
+    description: 'Earbuds, chargers, and gear',
+    image: '/images/products/hot-deal-buds.jpg',
+  },
 ];
 
 function ensureDataDir() {
@@ -144,7 +174,11 @@ export function readCategories(): Category[] {
       fs.writeFileSync(CATEGORIES_FILE, JSON.stringify(SEED_CATEGORIES, null, 2), 'utf-8');
       return SEED_CATEGORIES;
     }
-    return parsed;
+    return parsed.map((cat) => {
+      if (cat.image) return cat;
+      const seed = SEED_CATEGORIES.find((s) => s.slug === cat.slug || s.id === cat.id);
+      return seed?.image ? { ...cat, image: seed.image } : cat;
+    });
   } catch {
     return SEED_CATEGORIES;
   }

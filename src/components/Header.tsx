@@ -162,10 +162,10 @@ export function Header() {
         {/* Right Action Controls */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           <Link
-            href="/shop?sale=true"
+            href="/phone-finder"
             className="hidden items-center rounded-full border-2 border-[#E84C0E] px-4 py-1.5 text-xs font-bold text-[#E84C0E] transition-colors hover:bg-[#E84C0E] hover:text-white xl:inline-flex"
           >
-            Discounts
+            Phone Finder
           </Link>
 
           <Link

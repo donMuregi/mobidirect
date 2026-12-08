@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
       slug,
       name,
       description: String(body.description || '').trim() || undefined,
+      image: String(body.image || '').trim() || undefined,
     };
 
     const updated = [...categories, newCategory];

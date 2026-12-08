@@ -101,6 +101,15 @@ export function AdminDashboard({
   const [chipSpec, setChipSpec] = useState('Snapdragon 8 Elite');
   const [cameraSpec, setCameraSpec] = useState('50MP Triple Pro Camera');
   const [batterySpec, setBatterySpec] = useState('5,000 mAh · 45W Fast Charge');
+  // Phone Finder structured specs
+  const [pfTier, setPfTier] = useState('6');
+  const [pfBattery, setPfBattery] = useState('5000');
+  const [pfMainCam, setPfMainCam] = useState('50');
+  const [pfSelfieCam, setPfSelfieCam] = useState('12');
+  const [pfScreen, setPfScreen] = useState('6.7');
+  const [pfRam, setPfRam] = useState('8');
+  const [pfStorage, setPfStorage] = useState('128');
+  const [pfHas5g, setPfHas5g] = useState(true);
   const [isOnSale, setIsOnSale] = useState(false);
   const [saleBadge, setSaleBadge] = useState('Flash Deal');
   const [isBestseller, setIsBestseller] = useState(true);
@@ -111,6 +120,7 @@ export function AdminDashboard({
   const [catName, setCatName] = useState('');
   const [catSlug, setCatSlug] = useState('');
   const [catDesc, setCatDesc] = useState('');
+  const [catImage, setCatImage] = useState('/images/products/iphone-17-pro-orange.jpg');
   const [savingCat, setSavingCat] = useState(false);
 
   const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
@@ -133,6 +143,14 @@ export function AdminDashboard({
     setChipSpec('Snapdragon 8 Elite');
     setCameraSpec('50MP Triple Pro Camera');
     setBatterySpec('5,000 mAh · 45W Fast Charge');
+    setPfTier('6');
+    setPfBattery('5000');
+    setPfMainCam('50');
+    setPfSelfieCam('12');
+    setPfScreen('6.7');
+    setPfRam('8');
+    setPfStorage('128');
+    setPfHas5g(true);
     setIsOnSale(false);
     setSaleBadge('Flash Deal');
     setIsBestseller(true);
@@ -156,6 +174,14 @@ export function AdminDashboard({
     setChipSpec(product.specs.chip);
     setCameraSpec(product.specs.camera);
     setBatterySpec(product.specs.battery);
+    setPfTier(String(product.finderSpecs?.performanceTier ?? 6));
+    setPfBattery(String(product.finderSpecs?.batteryMah ?? 5000));
+    setPfMainCam(String(product.finderSpecs?.mainCameraMp ?? 50));
+    setPfSelfieCam(String(product.finderSpecs?.selfieCameraMp ?? 12));
+    setPfScreen(String(product.finderSpecs?.screenInches ?? 6.7));
+    setPfRam(String(product.finderSpecs?.ramGb ?? 8));
+    setPfStorage(String(product.finderSpecs?.storageGb ?? 128));
+    setPfHas5g(product.finderSpecs?.has5g ?? true);
     setIsOnSale(product.isOnSale);
     setSaleBadge(product.saleBadge || 'Flash Deal');
     setIsBestseller(product.isBestseller);
@@ -217,6 +243,16 @@ export function AdminDashboard({
         chip: chipSpec,
         camera: cameraSpec,
         battery: batterySpec,
+      },
+      finderSpecs: {
+        performanceTier: Math.min(10, Math.max(1, Number(pfTier) || 3)),
+        batteryMah: Number(pfBattery) || 5000,
+        mainCameraMp: Number(pfMainCam) || 50,
+        selfieCameraMp: Number(pfSelfieCam) || 12,
+        screenInches: Number(pfScreen) || 6.7,
+        ramGb: Number(pfRam) || 8,
+        storageGb: Number(pfStorage) || 128,
+        has5g: pfHas5g,
       },
       isOnSale,
       saleBadge: isOnSale ? saleBadge : undefined,
@@ -325,6 +361,7 @@ export function AdminDashboard({
     setCatName('');
     setCatSlug('');
     setCatDesc('');
+    setCatImage('/images/products/iphone-17-pro-orange.jpg');
   };
 
   const startEditCategory = (cat: Category) => {
@@ -332,6 +369,19 @@ export function AdminDashboard({
     setCatName(cat.name);
     setCatSlug(cat.slug);
     setCatDesc(cat.description || '');
+    setCatImage(cat.image || '');
+  };
+
+  const handleCatFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setCatImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveCategory = async (e: React.FormEvent) => {
@@ -350,6 +400,7 @@ export function AdminDashboard({
           name: catName,
           slug: catSlug || undefined,
           description: catDesc,
+          image: catImage,
         }),
       });
       const data = await res.json();
@@ -617,6 +668,99 @@ export function AdminDashboard({
               placeholder="Battery & charging"
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
             />
+          </div>
+
+          {/* Phone Finder Specs (Performance Tier & Numeric Specs) */}
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+            <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#003B73]">
+              Phone Finder Scoring Specs (Used by /phone-finder)
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Perf Tier (1-10)</label>
+                <input
+                  type="number"
+                  min="1"
+                  max="10"
+                  value={pfTier}
+                  onChange={(e) => setPfTier(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold outline-none focus:border-[#E84C0E]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">RAM (GB)</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={pfRam}
+                  onChange={(e) => setPfRam(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Storage (GB)</label>
+                <input
+                  type="number"
+                  min="16"
+                  value={pfStorage}
+                  onChange={(e) => setPfStorage(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Battery (mAh)</label>
+                <input
+                  type="number"
+                  min="1000"
+                  value={pfBattery}
+                  onChange={(e) => setPfBattery(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Main Cam (MP)</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={pfMainCam}
+                  onChange={(e) => setPfMainCam(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Selfie (MP)</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={pfSelfieCam}
+                  onChange={(e) => setPfSelfieCam(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">Screen (in)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="4"
+                  max="10"
+                  value={pfScreen}
+                  onChange={(e) => setPfScreen(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-[#003B73]"
+                />
+              </div>
+              <div className="flex items-end pb-1.5">
+                <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={pfHas5g}
+                    onChange={(e) => setPfHas5g(e.target.checked)}
+                    className="h-4 w-4 accent-[#003B73]"
+                  />
+                  5G Ready
+                </label>
+              </div>
+            </div>
           </div>
 
           {/* Sale / Merchandising Toggles */}
@@ -1029,6 +1173,66 @@ export function AdminDashboard({
                 />
               </div>
 
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                  Category Icon Picture (Sidebar Showcase)
+                </label>
+                <div className="space-y-2">
+                  {catImage && (
+                    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5">
+                      <img
+                        src={catImage}
+                        alt="Category preview"
+                        className="h-14 w-14 rounded-lg border border-slate-100 bg-white object-contain p-1"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold text-slate-800">Selected Picture</p>
+                        <button
+                          type="button"
+                          onClick={() => setCatImage('')}
+                          className="text-[11px] font-semibold text-red-500 hover:underline"
+                        >
+                          Remove picture
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <select
+                    value={IMAGE_PRESETS.some((p) => p.url === catImage) ? catImage : ''}
+                    onChange={(e) => {
+                      if (e.target.value) setCatImage(e.target.value);
+                    }}
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-[#003B73]"
+                  >
+                    <option value="">Choose from studio presets...</option>
+                    {IMAGE_PRESETS.map((img) => (
+                      <option key={img.url} value={img.url}>
+                        {img.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <input
+                    type="text"
+                    value={catImage.startsWith('data:') ? '' : catImage}
+                    onChange={(e) => setCatImage(e.target.value)}
+                    placeholder="Or paste image URL (/images/... or https://...)"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
+                  />
+
+                  <label className="flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#003B73] transition-colors hover:border-[#E84C0E] hover:text-[#E84C0E]">
+                    <span>Upload Picture from Device</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleCatFileUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+
               <button
                 type="submit"
                 disabled={savingCat}
@@ -1061,10 +1265,25 @@ export function AdminDashboard({
                   return (
                     <tr key={cat.id} className="hover:bg-slate-50/70">
                       <td className="p-4">
-                        <p className="font-bold text-slate-900">{cat.name}</p>
-                        {cat.description && (
-                          <p className="text-xs text-slate-500">{cat.description}</p>
-                        )}
+                        <div className="flex items-center gap-3">
+                          {cat.image ? (
+                            <img
+                              src={cat.image}
+                              alt={cat.name}
+                              className="h-12 w-12 shrink-0 rounded-xl border border-slate-100 bg-white object-contain p-1"
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-400">
+                              IMG
+                            </div>
+                          )}
+                          <div>
+                            <p className="font-bold text-slate-900">{cat.name}</p>
+                            {cat.description && (
+                              <p className="text-xs text-slate-500">{cat.description}</p>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="p-4 font-mono text-xs text-slate-500">{cat.slug}</td>
                       <td className="p-4">
