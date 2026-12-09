@@ -65,7 +65,7 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-[#EAECEF] bg-white p-4 transition-all duration-300 hover:border-[#003B73]/25 hover:shadow-[0_12px_32px_rgba(0,59,115,0.08)]">
+    <div className="group relative flex flex-col rounded-2xl border border-[#EAECEF] bg-white p-3 sm:p-4 transition-all duration-300 hover:border-[#003B73]/25 hover:shadow-[0_12px_32px_rgba(0,59,115,0.08)]">
       {/* Top badges & hover actions */}
       <div className="absolute top-3.5 left-3.5 z-10 flex flex-col gap-1.5">
         {hasSale && (
@@ -129,44 +129,47 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.name}
       </Link>
 
-      {/* Interactive Color Swatch Dots */}
-      <div className="mb-3.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          {colorSwatches.map((swatch) => {
-            const isActive = swatch.colorName === selectedColor;
-            return (
-              <button
-                key={swatch.id}
-                type="button"
-                title={swatch.colorName}
-                onClick={() => setSelectedColor(swatch.colorName)}
-                className={`h-3.5 w-3.5 rounded-full border transition-all ${
-                  isActive
-                    ? 'scale-110 ring-2 ring-[#003B73] ring-offset-1 border-white'
-                    : 'border-slate-300 hover:scale-110'
-                }`}
-                style={{ backgroundColor: swatch.colorHex }}
-              />
-            );
-          })}
+      {/* Interactive Color Swatch Dots (only shown when product has multiple variations) */}
+      {product.variations.length > 1 && (
+        <div className="mb-3.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            {colorSwatches.length > 1 &&
+              colorSwatches.map((swatch) => {
+                const isActive = swatch.colorName === selectedColor;
+                return (
+                  <button
+                    key={swatch.id}
+                    type="button"
+                    title={swatch.colorName}
+                    onClick={() => setSelectedColor(swatch.colorName)}
+                    className={`h-3.5 w-3.5 rounded-full border transition-all ${
+                      isActive
+                        ? 'scale-110 ring-2 ring-[#003B73] ring-offset-1 border-white'
+                        : 'border-slate-300 hover:scale-110'
+                    }`}
+                    style={{ backgroundColor: swatch.colorHex }}
+                  />
+                );
+              })}
+          </div>
+          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+            {activeVariation.storage}
+          </span>
         </div>
-        <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
-          {activeVariation.storage}
-        </span>
-      </div>
+      )}
 
       {/* Price */}
-      <div className="mt-auto border-t border-[#F1F3F5] pt-3">
-        <div className="flex items-baseline gap-2">
+      <div className="mt-auto border-t border-[#F1F3F5] pt-2.5 sm:pt-3">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
           <span
-            className={`text-[16px] font-extrabold ${
+            className={`whitespace-nowrap text-sm sm:text-[16px] font-extrabold ${
               hasSale ? 'text-[#E84C0E]' : 'text-slate-900'
             }`}
           >
             {formatCurrency(displayPrice)}
           </span>
           {hasSale && (
-            <span className="text-[11px] font-medium text-slate-400 line-through">
+            <span className="whitespace-nowrap text-[11px] font-medium text-slate-400 line-through">
               {formatCurrency(activeVariation.price)}
             </span>
           )}
@@ -174,12 +177,12 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Stacked Full-Width Pill Buttons: Add to Cart (Logo Navy) on top of Buy on WhatsApp */}
-      <div className="mt-3 flex flex-col gap-2">
+      <div className="mt-2.5 sm:mt-3 flex flex-col gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={handleQuickAdd}
           disabled={activeVariation.stock <= 0}
-          className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors disabled:opacity-50 ${
+          className={`flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white shadow-2xs transition-colors disabled:opacity-50 ${
             justAdded
               ? 'bg-emerald-600'
               : 'bg-[#003B73] hover:bg-[#002C57]'
@@ -188,7 +191,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {justAdded ? (
             <>
               <Check className="h-3.5 w-3.5 shrink-0" />
-              <span>Added to Cart</span>
+              <span>Added</span>
             </>
           ) : (
             <>
@@ -204,7 +207,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
+          className="flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#25D366] px-2 py-2 sm:px-4 sm:py-2.5 text-[10.5px] sm:text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
         >
           <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
           <span>Buy on WhatsApp</span>

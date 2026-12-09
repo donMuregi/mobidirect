@@ -322,26 +322,6 @@
         "price": 799,
         "stock": 30,
         "image": "/images/products/iphone-17-blue.jpg"
-      },
-      {
-        "id": "var-ip17-bl-256",
-        "sku": "MD-IP17-BL-256",
-        "colorName": "Glacier Blue",
-        "colorHex": "#A7CBE8",
-        "storage": "256GB",
-        "price": 899,
-        "stock": 22,
-        "image": "/images/products/iphone-17-blue.jpg"
-      },
-      {
-        "id": "var-ip17-or-256",
-        "sku": "MD-IP17-OR-256",
-        "colorName": "Sunset Coral",
-        "colorHex": "#F06A3E",
-        "storage": "256GB",
-        "price": 899,
-        "stock": 14,
-        "image": "/images/products/iphone-17-pro-orange.jpg"
       }
     ],
     "createdAt": "2026-11-22T09:00:00Z"
@@ -436,17 +416,6 @@
         "salePrice": 429,
         "stock": 34,
         "image": "/images/products/pixel-10-pro.jpg"
-      },
-      {
-        "id": "var-px10a-pr-256",
-        "sku": "MD-PX10A-PR-256",
-        "colorName": "Porcelain",
-        "colorHex": "#ECEAE4",
-        "storage": "256GB",
-        "price": 559,
-        "salePrice": 489,
-        "stock": 19,
-        "image": "/images/products/pixel-10-pro.jpg"
       }
     ],
     "createdAt": "2026-11-24T09:00:00Z"
@@ -483,17 +452,6 @@
         "price": 249,
         "salePrice": 186,
         "stock": 42,
-        "image": "/images/products/hot-deal-buds.jpg"
-      },
-      {
-        "id": "var-mpods-sv-std",
-        "sku": "MD-PODS-SV",
-        "colorName": "Brushed Silver",
-        "colorHex": "#C4C8CE",
-        "storage": "Standard Edition",
-        "price": 249,
-        "salePrice": 186,
-        "stock": 28,
         "image": "/images/products/hot-deal-buds.jpg"
       }
     ],

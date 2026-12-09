@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ShoppingCart,
-  Zap,
   Heart,
   ArrowLeftRight,
   Check,
@@ -294,32 +293,34 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             )}
           </div>
 
-          {/* VARIATION 1: Storage (Wide Rounded-Rectangle Grid) */}
-          <div className="mt-5">
-            <span className="mb-2.5 block text-sm font-extrabold text-slate-900">Storage</span>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {uniqueStorages.map((storage) => {
-                const isSelected = storage === activeVariation.storage;
-                return (
-                  <button
-                    key={storage}
-                    type="button"
-                    onClick={() => handleSelectStorage(storage)}
-                    className={`rounded-xl border px-4 py-3.5 text-center text-sm font-bold transition-all ${
-                      isSelected
-                        ? 'border-slate-900 bg-[#F3F4F6] text-slate-900 ring-1 ring-slate-900'
-                        : 'border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800'
-                    }`}
-                  >
-                    {storage}
-                  </button>
-                );
-              })}
+          {/* VARIATION 1: Storage (Wide Rounded-Rectangle Grid — only when product has >1 variation) */}
+          {product.variations.length > 1 && uniqueStorages.length > 1 && (
+            <div className="mt-5">
+              <span className="mb-2.5 block text-sm font-extrabold text-slate-900">Storage</span>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {uniqueStorages.map((storage) => {
+                  const isSelected = storage === activeVariation.storage;
+                  return (
+                    <button
+                      key={storage}
+                      type="button"
+                      onClick={() => handleSelectStorage(storage)}
+                      className={`rounded-xl border px-4 py-3.5 text-center text-sm font-bold transition-all ${
+                        isSelected
+                          ? 'border-slate-900 bg-[#F3F4F6] text-slate-900 ring-1 ring-slate-900'
+                          : 'border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800'
+                      }`}
+                    >
+                      {storage}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* VARIATION 2: RAM (Wide Rounded-Rectangle Grid) */}
-          {uniqueRams.length > 0 && (
+          {/* VARIATION 2: RAM (Wide Rounded-Rectangle Grid — only when product has >1 variation) */}
+          {product.variations.length > 1 && uniqueRams.length > 0 && (
             <div className="mt-5">
               <span className="mb-2.5 block text-sm font-extrabold text-slate-900">RAM</span>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -426,9 +427,8 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
               type="button"
               disabled={activeVariation.stock <= 0}
               onClick={handleBuyNow}
-              className="flex h-12 flex-1 min-w-[160px] items-center justify-center gap-2 rounded-full bg-[#E84C0E] px-6 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-colors hover:bg-[#D04109] disabled:opacity-50"
+              className="flex h-12 flex-1 min-w-[160px] items-center justify-center rounded-full bg-[#E84C0E] px-6 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-colors hover:bg-[#D04109] disabled:opacity-50"
             >
-              <Zap className="h-4 w-4 fill-white" />
               Buy Now
             </button>
           </div>
@@ -561,7 +561,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
           <h2 className="mb-6 text-2xl font-extrabold text-slate-900">
             <span className="text-[#E84C0E]">You May</span> Also Like
           </h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {relatedProducts.map((rel) => (
               <ProductCard key={rel.id} product={rel} />
             ))}

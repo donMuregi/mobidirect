@@ -16,6 +16,7 @@ export interface HeroSlide {
   ctaText?: string;
   ctaHref: string;
   image: string;
+  mobileImage?: string;
   bgClass?: string;
   fullBleed?: boolean;
 }

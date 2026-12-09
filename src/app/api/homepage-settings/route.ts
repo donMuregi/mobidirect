@@ -27,6 +27,7 @@ export async function PUT(request: NextRequest) {
               ctaText: s.ctaText !== undefined ? String(s.ctaText).trim() : '',
               ctaHref: String(s.ctaHref || '/shop').trim(),
               image: String(s.image || '/images/hero-flagships.jpg').trim(),
+              mobileImage: s.mobileImage ? String(s.mobileImage).trim() : undefined,
               bgClass: s.bgClass || 'bg-[#F2F4F7]',
               fullBleed: Boolean(s.fullBleed),
             }))

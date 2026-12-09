@@ -12,7 +12,6 @@ import {
   Cpu,
   Shield,
   ArrowRight,
-  Zap,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -52,6 +51,15 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
   const slides = settings.heroSlides;
   const safeSlideIdx = activeSlide < slides.length ? activeSlide : 0;
   const slide = slides[safeSlideIdx];
+
+  // Autoplay hero slider every 8 seconds
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [slides.length, safeSlideIdx]);
 
   // Live ticking countdown for Hot Deals
   useEffect(() => {
@@ -167,21 +175,40 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
             <div
               className={`relative min-w-0 w-full flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
                 slide.bgClass || 'bg-[#F2F4F7]'
-              } ${isFullBleed ? 'p-0 min-h-[380px]' : 'p-5 sm:p-6 min-h-[380px]'}`}
+              } ${
+                isFullBleed
+                  ? 'p-0 aspect-[4/3] sm:aspect-auto sm:min-h-[380px]'
+                  : 'p-5 sm:p-6 min-h-[340px] sm:min-h-[380px]'
+              }`}
             >
               {isFullBleed ? (
                 <>
-                  {/* Full-bleed edge-to-edge banner image */}
+                  {/* Full-bleed edge-to-edge banner image (uses mobileImage on <640px when set) */}
                   <Link
                     href={slide.ctaHref || '/shop'}
                     className="absolute inset-0 block h-full w-full"
                     aria-label={slide.title || slide.tabLabel}
                   >
-                    <img
-                      src={slide.image}
-                      alt={slide.title || slide.tabLabel}
-                      className="h-full w-full object-cover transition-all duration-500"
-                    />
+                    {slide.mobileImage ? (
+                      <>
+                        <img
+                          src={slide.mobileImage}
+                          alt={slide.title || slide.tabLabel}
+                          className="h-full w-full object-cover transition-all duration-500 sm:hidden"
+                        />
+                        <img
+                          src={slide.image}
+                          alt={slide.title || slide.tabLabel}
+                          className="hidden h-full w-full object-cover transition-all duration-500 sm:block"
+                        />
+                      </>
+                    ) : (
+                      <img
+                        src={slide.image}
+                        alt={slide.title || slide.tabLabel}
+                        className="h-full w-full object-cover transition-all duration-500"
+                      />
+                    )}
                   </Link>
 
                   {/* Optional overlay text if user chooses to add text on top of full-bleed banner */}
@@ -401,7 +428,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
       {/* PROMO FEATURE CARDS GRID (Below Hero Sliders — Configurable in Admin) */}
       {settings.promoCards && settings.promoCards.length > 0 && (
-        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {settings.promoCards.map((card) => {
             const isDark = card.theme === 'dark-navy' || card.theme === 'obsidian';
             const themeClass =
@@ -413,22 +440,22 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
               <Link
                 key={card.id}
                 href={card.href || '/shop'}
-                className={`group relative flex min-h-[330px] flex-col justify-between overflow-hidden rounded-2xl px-6 pt-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${themeClass}`}
+                className={`group relative flex min-h-[240px] sm:min-h-[330px] flex-col justify-between overflow-hidden rounded-2xl px-3.5 pt-4 sm:px-6 sm:pt-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${themeClass}`}
               >
                 <div className="relative z-10">
                   {card.badgeText && (
                     <span
-                      className={`inline-block rounded-md px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider shadow-2xs ${badgeClass}`}
+                      className={`inline-block rounded-md px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-2xs ${badgeClass}`}
                     >
                       {card.badgeText}
                     </span>
                   )}
-                  <h3 className="mt-3 text-xl font-extrabold tracking-tight">
+                  <h3 className="mt-2 sm:mt-3 text-base sm:text-xl font-extrabold tracking-tight leading-snug">
                     {card.title}
                   </h3>
                   {card.subtitle && (
                     <p
-                      className={`mt-1 text-sm font-medium ${
+                      className={`mt-0.5 sm:mt-1 text-xs sm:text-sm font-medium ${
                         isDark ? 'text-white/80' : 'text-slate-600'
                       }`}
                     >
@@ -438,12 +465,12 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                 </div>
 
                 {/* Rising Phone Visual at Bottom */}
-                <div className="relative mt-5 flex h-44 w-full items-end justify-center">
+                <div className="relative mt-2 sm:mt-3 flex h-36 sm:h-56 w-full items-end justify-center">
                   <img
                     src={card.image}
                     alt={card.title}
-                    className={`h-full w-auto max-w-[85%] rounded-t-2xl object-contain object-bottom transition-transform duration-500 group-hover:scale-105 ${
-                      isDark ? 'mix-blend-normal rounded-2xl bg-white/95 p-2 mb-3 shadow-lg' : 'mix-blend-multiply'
+                    className={`h-full w-auto max-w-[95%] origin-bottom scale-110 object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.15] ${
+                      isDark ? 'rounded-2xl bg-white/95 p-2 mb-3 shadow-lg' : 'mix-blend-multiply'
                     }`}
                   />
                 </div>
@@ -481,7 +508,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {orderedBestsellers.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -543,32 +570,27 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
       {/* FLASH SALES & SPECIAL OFFERS (Ordered by Admin Homepage Settings) */}
       {orderedFlashSales.length > 0 && (
-        <section className="rounded-3xl border border-[#E84C0E]/15 bg-gradient-to-br from-[#FFF8F5] via-white to-[#F2F7FC] p-6 sm:p-8">
-          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E84C0E] text-white shadow-sm">
-                <Zap className="h-5 w-5 fill-white" />
-              </span>
-              <div>
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
-                  <span className="text-[#E84C0E]">Flash Sales</span> & Special Offers
-                </h2>
-                <p className="text-xs font-medium text-slate-500">
-                  Limited-time markdowns on unlocked flagships & audio gear
-                </p>
-              </div>
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E84C0E]/15 bg-gradient-to-br from-[#FFF8F5] via-white to-[#F2F7FC] px-2.5 py-5 sm:p-8">
+          <div className="mb-5 sm:mb-6 flex flex-col justify-between gap-3 sm:gap-4 px-1 sm:px-0 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                <span className="text-[#E84C0E]">Flash Sales</span> & Special Offers
+              </h2>
+              <p className="text-xs font-medium text-slate-500">
+                Limited-time markdowns on unlocked flagships & audio gear
+              </p>
             </div>
 
             <Link
               href="/shop?sale=true"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#003B73] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#E84C0E]"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#003B73] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#E84C0E]"
             >
               View All Deals
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
             {orderedFlashSales.map((product) => (
               <SaleProductCard key={product.id} product={product} />
             ))}

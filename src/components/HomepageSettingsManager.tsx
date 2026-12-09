@@ -67,6 +67,7 @@ export function HomepageSettingsManager({
   const [slideCtaText, setSlideCtaText] = useState('Buy Now');
   const [slideCtaHref, setSlideCtaHref] = useState('/shop');
   const [slideImage, setSlideImage] = useState('/images/hero-flagships.jpg');
+  const [slideMobileImage, setSlideMobileImage] = useState('');
   const [slideBgClass, setSlideBgClass] = useState('bg-[#F2F4F7]');
   const [slideFullBleed, setSlideFullBleed] = useState(true);
 
@@ -106,6 +107,7 @@ export function HomepageSettingsManager({
     setSlideCtaText('');
     setSlideCtaHref('/shop');
     setSlideImage('/images/hero-flagships.jpg');
+    setSlideMobileImage('');
     setSlideBgClass('bg-[#F2F4F7]');
     setSlideFullBleed(true);
   };
@@ -118,6 +120,7 @@ export function HomepageSettingsManager({
     setSlideCtaText(slide.ctaText || '');
     setSlideCtaHref(slide.ctaHref);
     setSlideImage(slide.image);
+    setSlideMobileImage(slide.mobileImage || '');
     setSlideBgClass(slide.bgClass || 'bg-[#F2F4F7]');
     setSlideFullBleed(Boolean(slide.fullBleed));
     setShowSlideForm(true);
@@ -135,6 +138,18 @@ export function HomepageSettingsManager({
     reader.readAsDataURL(file);
   };
 
+  const handleSlideMobileFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSlideMobileImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSaveSlide = (e: React.FormEvent) => {
     e.preventDefault();
     if (!slideTabLabel.trim()) return;
@@ -147,6 +162,7 @@ export function HomepageSettingsManager({
       ctaText: slideCtaText.trim(),
       ctaHref: slideCtaHref.trim() || '/shop',
       image: slideImage.trim() || '/images/hero-flagships.jpg',
+      mobileImage: slideMobileImage.trim() || undefined,
       bgClass: slideBgClass,
       fullBleed: slideFullBleed,
     };
@@ -259,6 +275,33 @@ export function HomepageSettingsManager({
     setPcImage(card.image);
     setPcTheme(card.theme);
     setShowPromoCardForm(true);
+  };
+
+  const handlePromoCardFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPcImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handlePromoBannerFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSettings((prev) => ({
+          ...prev,
+          promoBanner: { ...prev.promoBanner, image: reader.result as string },
+        }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSavePromoCard = (e: React.FormEvent) => {
@@ -538,7 +581,7 @@ export function HomepageSettingsManager({
               </div>
               <div>
                 <label className="mb-1 block text-[11px] font-bold text-slate-600">
-                  Slide Banner Image (Recommended: 1320 × 920 px · 10:7)
+                  Desktop Banner Image (1320 × 920 px · 10:7)
                 </label>
                 <div className="flex gap-1.5">
                   <select
@@ -566,7 +609,7 @@ export function HomepageSettingsManager({
                   />
                 </div>
                 <label className="mt-1.5 inline-flex cursor-pointer items-center rounded-lg border border-dashed border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#003B73] hover:border-[#E84C0E] hover:text-[#E84C0E]">
-                  <span>Upload Banner Image</span>
+                  <span>Upload Desktop Banner</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -574,6 +617,46 @@ export function HomepageSettingsManager({
                     className="hidden"
                   />
                 </label>
+              </div>
+
+              <div className="sm:col-span-2 lg:col-span-3">
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Mobile Banner Image (Optional — Recommended: 800 × 600 px · 4:3)
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  {slideMobileImage && (
+                    <img
+                      src={slideMobileImage}
+                      alt="Mobile slide preview"
+                      className="h-11 w-14 shrink-0 rounded-lg border border-slate-200 bg-white object-cover"
+                    />
+                  )}
+                  <input
+                    type="text"
+                    value={slideMobileImage.startsWith('data:') ? '' : slideMobileImage}
+                    onChange={(e) => setSlideMobileImage(e.target.value)}
+                    placeholder="Optional mobile banner URL (falls back to desktop image if empty)"
+                    className="flex-1 min-w-[200px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
+                  />
+                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-dashed border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-[#003B73] hover:border-[#E84C0E] hover:text-[#E84C0E]">
+                    <span>Upload Mobile Banner</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleSlideMobileFileUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {slideMobileImage && (
+                    <button
+                      type="button"
+                      onClick={() => setSlideMobileImage('')}
+                      className="text-xs font-bold text-red-500 hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -897,14 +980,23 @@ export function HomepageSettingsManager({
                 />
               </div>
               <div className="sm:col-span-2 lg:col-span-3">
-                <label className="mb-1 block text-[11px] font-bold text-slate-600">Card Image</label>
-                <div className="flex gap-2">
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Card Image (Recommended: 640 × 680 px or 800 × 800 px)
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pcImage && (
+                    <img
+                      src={pcImage}
+                      alt="Card preview"
+                      className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                    />
+                  )}
                   <select
                     value={BANNER_IMAGE_PRESETS.some((p) => p.url === pcImage) ? pcImage : ''}
                     onChange={(e) => {
                       if (e.target.value) setPcImage(e.target.value);
                     }}
-                    className="w-1/2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
+                    className="flex-1 min-w-[160px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none"
                   >
                     <option value="">Choose studio preset...</option>
                     {BANNER_IMAGE_PRESETS.map((img) => (
@@ -915,11 +1007,20 @@ export function HomepageSettingsManager({
                   </select>
                   <input
                     type="text"
-                    value={pcImage}
+                    value={pcImage.startsWith('data:') ? '' : pcImage}
                     onChange={(e) => setPcImage(e.target.value)}
-                    placeholder="/images/products/..."
-                    className="w-1/2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
+                    placeholder="Or paste image URL (/images/...)"
+                    className="flex-1 min-w-[160px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
                   />
+                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-dashed border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-[#003B73] transition-colors hover:border-[#E84C0E] hover:text-[#E84C0E]">
+                    <span>Upload from Desktop</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePromoCardFileUpload}
+                      className="hidden"
+                    />
+                  </label>
                 </div>
               </div>
             </div>
@@ -1196,7 +1297,7 @@ export function HomepageSettingsManager({
               </select>
               <input
                 type="text"
-                value={settings.promoBanner.image}
+                value={settings.promoBanner.image.startsWith('data:') ? '' : settings.promoBanner.image}
                 onChange={(e) =>
                   setSettings({
                     ...settings,
@@ -1207,6 +1308,15 @@ export function HomepageSettingsManager({
                 className="w-1/2 rounded-xl border border-slate-200 px-2.5 py-2 text-xs outline-none focus:border-[#003B73]"
               />
             </div>
+            <label className="mt-1.5 inline-flex cursor-pointer items-center rounded-lg border border-dashed border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#003B73] hover:border-[#E84C0E] hover:text-[#E84C0E]">
+              <span>Upload Banner from Desktop</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePromoBannerFileUpload}
+                className="hidden"
+              />
+            </label>
           </div>
         </div>
 
