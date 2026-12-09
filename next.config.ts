@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     ];
   },
   turbopack: {
+    ...(process.env.TURBOPACK_ROOT ? { root: process.env.TURBOPACK_ROOT } : {}),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
