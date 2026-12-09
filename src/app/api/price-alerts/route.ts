@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 import { NextRequest, NextResponse } from 'next/server';
+import { assertSameOrigin } from '@/lib/admin-auth';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { PriceAlertSchema } from '@/lib/validation';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const ALERTS_FILE = path.join(DATA_DIR, 'price-alerts.json');
@@ -19,10 +22,30 @@ interface PriceAlertRecord {
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const rawPhone = String(body.phone || '').replace(/\s+/g, '');
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden origin.' }, { status: 403 });
+  }
 
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`price-alerts:${ip}`, 10, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again in a few minutes.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSeconds) } }
+    );
+  }
+
+  try {
+    const raw = await request.json();
+    const parsed = PriceAlertSchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Please enter a valid Kenyan number, e.g. 0712 345 678.' },
+        { status: 400 }
+      );
+    }
+
+    const rawPhone = parsed.data.phone.replace(/\s+/g, '');
     if (!KENYAN_PHONE_RE.test(rawPhone)) {
       return NextResponse.json(
         { error: 'Please enter a valid Kenyan number, e.g. 0712 345 678.' },
@@ -47,11 +70,11 @@ export async function POST(request: NextRequest) {
     const record: PriceAlertRecord = {
       id: `alert-${Date.now()}`,
       phone: rawPhone,
-      budget: Number(body.budget) || 25000,
-      use: String(body.use || 'social'),
-      must: Array.isArray(body.must) ? body.must : [],
-      brands: Array.isArray(body.brands) ? body.brands : [],
-      picks: Array.isArray(body.picks) ? body.picks : [],
+      budget: parsed.data.budget,
+      use: parsed.data.use,
+      must: parsed.data.must,
+      brands: parsed.data.brands,
+      picks: parsed.data.picks,
       createdAt: new Date().toISOString(),
     };
 

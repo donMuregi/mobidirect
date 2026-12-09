@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { readCategories, writeCategories } from '@/lib/db';
-import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { assertSameOrigin, isAdminAuthenticated } from '@/lib/admin-auth';
+import { CategorySchema } from '@/lib/validation';
 import { Category } from '@/lib/types';
 
 export async function GET() {
@@ -9,18 +11,25 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden origin.' }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   try {
-    const body = await request.json();
-    const name = String(body.name || '').trim();
-    if (!name) {
-      return NextResponse.json({ error: 'Category name is required.' }, { status: 400 });
+    const raw = await request.json();
+    const parsed = CategorySchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || 'Category name is required.' },
+        { status: 400 }
+      );
     }
 
+    const body = parsed.data;
     const categories = readCategories();
-    const rawSlug = String(body.slug || name)
+    const rawSlug = String(body.slug || body.name)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
@@ -31,13 +40,15 @@ export async function POST(request: NextRequest) {
     const newCategory: Category = {
       id: `cat-${Date.now()}`,
       slug,
-      name,
-      description: String(body.description || '').trim() || undefined,
-      image: String(body.image || '').trim() || undefined,
+      name: body.name,
+      description: body.description || undefined,
+      image: body.image || undefined,
     };
 
-    const updated = [...categories, newCategory];
-    writeCategories(updated);
+    writeCategories([...categories, newCategory]);
+    revalidateTag('categories', 'max');
+    revalidatePath('/');
+    revalidatePath('/shop');
 
     return NextResponse.json({ category: newCategory }, { status: 201 });
   } catch {

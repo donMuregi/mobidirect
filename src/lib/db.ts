@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { unstable_cache } from 'next/cache';
 import { Category, HomepageSettings, Order, Product } from './types';
 import { SEED_PRODUCTS } from './seed-products';
 
@@ -285,3 +286,21 @@ export function writeHomepageSettings(settings: HomepageSettings): void {
   ensureDataDir();
   fs.writeFileSync(HOMEPAGE_FILE, JSON.stringify(settings, null, 2), 'utf-8');
 }
+
+export const getCachedProducts = unstable_cache(
+  async () => readProducts(),
+  ['mobidirect-products'],
+  { tags: ['products'], revalidate: 60 }
+);
+
+export const getCachedCategories = unstable_cache(
+  async () => readCategories(),
+  ['mobidirect-categories'],
+  { tags: ['categories'], revalidate: 60 }
+);
+
+export const getCachedHomepageSettings = unstable_cache(
+  async () => readHomepageSettings(),
+  ['mobidirect-homepage'],
+  { tags: ['homepage'], revalidate: 60 }
+);

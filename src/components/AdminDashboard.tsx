@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   Plus,
   Trash2,
   Package,
-  ShoppingBag,
   Flame,
   DollarSign,
   ExternalLink,
@@ -372,16 +372,23 @@ export function AdminDashboard({
     setCatImage(cat.image || '');
   };
 
-  const handleCatFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCatFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setCatImage(reader.result);
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Image upload failed', 'error');
+        return;
       }
-    };
-    reader.readAsDataURL(file);
+      setCatImage(data.url);
+      showToast('Category image uploaded & optimized!', 'success');
+    } catch {
+      showToast('Network error uploading image', 'error');
+    }
   };
 
   const handleSaveCategory = async (e: React.FormEvent) => {
@@ -1032,11 +1039,15 @@ export function AdminDashboard({
                   <tr key={p.id} className="hover:bg-slate-50/70">
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={p.variations[0]?.image}
-                          alt={p.name}
-                          className="h-12 w-12 rounded-xl border border-slate-100 bg-white object-contain p-1"
-                        />
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-white p-1">
+                          <Image
+                            src={p.variations[0]?.image || '/images/products/iphone-17-pro-titanium.jpg'}
+                            alt={p.name}
+                            fill
+                            sizes="48px"
+                            className="object-contain p-1"
+                          />
+                        </div>
                         <div>
                           <p className="font-bold text-slate-900">{p.name}</p>
                           <p className="text-xs text-slate-500">{p.brand}</p>
@@ -1180,11 +1191,15 @@ export function AdminDashboard({
                 <div className="space-y-2">
                   {catImage && (
                     <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5">
-                      <img
-                        src={catImage}
-                        alt="Category preview"
-                        className="h-14 w-14 rounded-lg border border-slate-100 bg-white object-contain p-1"
-                      />
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-white p-1">
+                        <Image
+                          src={catImage}
+                          alt="Category preview"
+                          fill
+                          sizes="56px"
+                          className="object-contain p-1"
+                        />
+                      </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-slate-800">Selected Picture</p>
                         <button
@@ -1267,11 +1282,15 @@ export function AdminDashboard({
                       <td className="p-4">
                         <div className="flex items-center gap-3">
                           {cat.image ? (
-                            <img
-                              src={cat.image}
-                              alt={cat.name}
-                              className="h-12 w-12 shrink-0 rounded-xl border border-slate-100 bg-white object-contain p-1"
-                            />
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-white p-1">
+                              <Image
+                                src={cat.image}
+                                alt={cat.name}
+                                fill
+                                sizes="48px"
+                                className="object-contain p-1"
+                              />
+                            </div>
                           ) : (
                             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-400">
                               IMG

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   ShoppingCart,
@@ -212,10 +213,13 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
                 SAVE {discountPct}% ({formatCurrency(savings)})
               </span>
             )}
-            <img
+            <Image
               src={activeVariation.image}
               alt={`${product.name} - ${activeVariation.colorName}`}
-              className="h-full w-full object-contain transition-all duration-300"
+              fill
+              priority
+              sizes="(max-width: 1024px) 92vw, 640px"
+              className="object-contain p-8 transition-all duration-300"
             />
           </div>
 
@@ -229,13 +233,19 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
                     key={c.colorName}
                     type="button"
                     onClick={() => handleSelectColor(c.colorName)}
-                    className={`flex h-20 w-20 items-center justify-center rounded-2xl border-2 bg-white p-2 transition-all ${
+                    className={`relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border-2 bg-white p-2 transition-all ${
                       isSelected
                         ? 'border-slate-900 shadow-sm'
                         : 'border-slate-200 hover:border-slate-300'
                     }`}
                   >
-                    <img src={c.image} alt={c.colorName} className="h-full w-full object-contain" />
+                    <Image
+                      src={c.image}
+                      alt={c.colorName}
+                      fill
+                      sizes="80px"
+                      className="object-contain p-2"
+                    />
                   </button>
                 );
               })}

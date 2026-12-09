@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   Search,
   Heart,
   ShoppingCart,
   ArrowLeftRight,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
@@ -35,20 +35,25 @@ export function Header() {
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (!trimmed) {
-      setResults([]);
-      return;
-    }
+    if (!trimmed) return;
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/products?q=${encodeURIComponent(trimmed)}`);
+        const res = await fetch(`/api/products?q=${encodeURIComponent(trimmed)}`, {
+          signal: controller.signal,
+        });
         const data = await res.json();
         setResults((data.products || []).slice(0, 5));
       } catch {
-        setResults([]);
+        if (!controller.signal.aborted) {
+          setResults([]);
+        }
       }
     }, 180);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -92,14 +97,21 @@ export function Header() {
               type="text"
               value={query}
               onFocus={() => setSearchFocused(true)}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setQuery(next);
+                if (!next.trim()) setResults([]);
+              }}
               placeholder="Search for iPhone, Galaxy, Pixel, Foldables..."
               className="w-full rounded-full border border-[#E2E6EC] bg-[#F8F9FB] py-2.5 pl-5 pr-14 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all focus:border-[#003B73] focus:bg-white focus:ring-2 focus:ring-[#003B73]/10"
             />
             {query && (
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => {
+                  setQuery('');
+                  setResults([]);
+                }}
                 className="absolute right-12 text-slate-400 hover:text-slate-600"
                 aria-label="Clear search"
               >
@@ -136,11 +148,15 @@ export function Header() {
                         }}
                         className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-slate-50"
                       >
-                        <img
-                          src={prod.variations[0]?.image}
-                          alt={prod.name}
-                          className="h-11 w-11 rounded-lg border border-slate-100 object-contain bg-white p-1"
-                        />
+                        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-white p-1">
+                          <Image
+                            src={prod.variations[0]?.image || '/images/products/iphone-17-pro-titanium.jpg'}
+                            alt={prod.name}
+                            fill
+                            sizes="44px"
+                            className="object-contain p-1"
+                          />
+                        </div>
                         <div className="flex-1 min-w-0">
                           <p className="truncate text-sm font-bold text-slate-900">{prod.name}</p>
                           <p className="text-xs text-slate-500">

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Flame,
   Smartphone,
@@ -9,8 +10,6 @@ import {
   Layers,
   Tag,
   Headphones,
-  Cpu,
-  Shield,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -18,6 +17,7 @@ import {
 import { Category, HomepageSettings, Product, formatCurrency } from '@/lib/types';
 import { ProductCard } from './ProductCard';
 import { SaleProductCard } from './SaleProductCard';
+import { DealCountdown } from './DealCountdown';
 
 interface HomeStorefrontProps {
   products: Product[];
@@ -46,7 +46,6 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeOfferIdx, setActiveOfferIdx] = useState(0);
   const [bestsellerTab, setBestsellerTab] = useState('all');
-  const [timeLeft, setTimeLeft] = useState({ d: 2, h: 14, m: 36, s: 19 });
 
   const slides = settings.heroSlides;
   const safeSlideIdx = activeSlide < slides.length ? activeSlide : 0;
@@ -60,20 +59,6 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
     }, 8000);
     return () => clearInterval(timer);
   }, [slides.length, safeSlideIdx]);
-
-  // Live ticking countdown for Hot Deals
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev.s > 0) return { ...prev, s: prev.s - 1 };
-        if (prev.m > 0) return { ...prev, m: prev.m - 1, s: 59 };
-        if (prev.h > 0) return { ...prev, h: prev.h - 1, m: 59, s: 59 };
-        if (prev.d > 0) return { d: prev.d - 1, h: 23, m: 59, s: 59 };
-        return { d: 1, h: 23, m: 59, s: 59 };
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const dynamicBestsellerTabs = useMemo(
     () => [
@@ -130,7 +115,6 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
     return products.filter((p) => p.isOnSale).slice(0, 4);
   }, [products, settings.flashSaleProductIds]);
 
-  const pad = (n: number) => String(n).padStart(2, '0');
   const banner = settings.promoBanner;
 
   return (
@@ -148,12 +132,14 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                   href={cat.href}
                   className="group flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-[14.5px] font-bold leading-snug text-slate-800 transition-all hover:bg-white hover:text-[#E84C0E] hover:shadow-xs"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 text-[#003B73] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 text-[#003B73] shadow-xs transition-transform duration-300 group-hover:scale-105">
                     {cat.image ? (
-                      <img
+                      <Image
                         src={cat.image}
                         alt={cat.label}
-                        className="h-full w-full scale-110 object-contain"
+                        fill
+                        sizes="48px"
+                        className="scale-110 object-contain p-0.5"
                       />
                     ) : (
                       <Icon className="h-6 w-6" />
@@ -191,22 +177,31 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                   >
                     {slide.mobileImage ? (
                       <>
-                        <img
+                        <Image
                           src={slide.mobileImage}
                           alt={slide.title || slide.tabLabel}
-                          className="h-full w-full object-cover transition-all duration-500 sm:hidden"
+                          fill
+                          priority={safeSlideIdx === 0}
+                          sizes="100vw"
+                          className="object-cover transition-all duration-500 sm:hidden"
                         />
-                        <img
+                        <Image
                           src={slide.image}
                           alt={slide.title || slide.tabLabel}
-                          className="hidden h-full w-full object-cover transition-all duration-500 sm:block"
+                          fill
+                          priority={safeSlideIdx === 0}
+                          sizes="(max-width: 1024px) 100vw, 760px"
+                          className="hidden object-cover transition-all duration-500 sm:block"
                         />
                       </>
                     ) : (
-                      <img
+                      <Image
                         src={slide.image}
                         alt={slide.title || slide.tabLabel}
-                        className="h-full w-full object-cover transition-all duration-500"
+                        fill
+                        priority={safeSlideIdx === 0}
+                        sizes="(max-width: 1024px) 100vw, 760px"
+                        className="object-cover transition-all duration-500"
                       />
                     )}
                   </Link>
@@ -290,10 +285,13 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                   )}
 
                   <div className="relative mx-auto my-4 flex h-56 w-full max-w-lg items-center justify-center sm:h-64">
-                    <img
+                    <Image
                       src={slide.image}
                       alt={slide.title || slide.tabLabel}
-                      className="h-full w-full object-contain transition-all duration-500"
+                      fill
+                      priority={safeSlideIdx === 0}
+                      sizes="(max-width: 1024px) 90vw, 512px"
+                      className="object-contain transition-all duration-500"
                     />
                   </div>
 
@@ -333,9 +331,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                 <Flame className="h-4 w-4 fill-[#E84C0E] text-[#E84C0E]" />
                 <h2 className="text-base font-extrabold text-slate-900">Hot Deals</h2>
               </div>
-              <div className="rounded-full bg-[#003B73] px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-white">
-                {pad(timeLeft.d)} : {pad(timeLeft.h)} : {pad(timeLeft.m)} : {pad(timeLeft.s)}
-              </div>
+              <DealCountdown />
             </div>
 
             {/* Featured Deal Image Card */}
@@ -343,10 +339,12 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
               href={`/product/${hotDealProduct.slug}`}
               className="group relative mb-3 flex-1 overflow-hidden rounded-2xl bg-slate-900 min-h-[165px]"
             >
-              <img
-                src={hotDealProduct.variations[0]?.image}
+              <Image
+                src={hotDealProduct.variations[0]?.image || '/images/products/hot-deal-buds.jpg'}
                 alt={hotDealProduct.name}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                sizes="(max-width: 1024px) 100vw, 300px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/20 to-slate-950/40 p-5 text-center flex flex-col items-center">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
@@ -367,11 +365,15 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                 href={`/product/${hotDealProduct.slug}`}
                 className="flex items-center gap-3 rounded-xl bg-[#F8F9FB] p-2.5 transition-colors hover:bg-[#FFF4EF]"
               >
-                <img
-                  src={hotDealProduct.variations[0]?.image}
-                  alt={hotDealProduct.name}
-                  className="h-12 w-12 rounded-lg border border-slate-200 bg-white object-cover"
-                />
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                  <Image
+                    src={hotDealProduct.variations[0]?.image || '/images/products/hot-deal-buds.jpg'}
+                    alt={hotDealProduct.name}
+                    fill
+                    sizes="48px"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-bold text-slate-900">
                     {hotDealProduct.name}
@@ -466,11 +468,13 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
                 {/* Rising Phone Visual at Bottom */}
                 <div className="relative mt-2 sm:mt-3 flex h-36 sm:h-56 w-full items-end justify-center">
-                  <img
+                  <Image
                     src={card.image}
                     alt={card.title}
-                    className={`h-full w-auto max-w-[95%] origin-bottom scale-110 object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.15] ${
-                      isDark ? 'rounded-2xl bg-white/95 p-2 mb-3 shadow-lg' : 'mix-blend-multiply'
+                    fill
+                    sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 300px"
+                    className={`origin-bottom scale-110 object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.15] ${
+                      isDark ? 'rounded-2xl bg-white/95 p-2 shadow-lg' : 'mix-blend-multiply'
                     }`}
                   />
                 </div>
@@ -556,11 +560,13 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
             </div>
 
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <div className="overflow-hidden rounded-2xl bg-white/95 p-3 shadow-xl">
-                <img
+              <div className="relative h-48 w-full max-w-sm overflow-hidden rounded-2xl bg-white/95 p-3 shadow-xl sm:h-56">
+                <Image
                   src={banner.image}
                   alt={banner.title}
-                  className="h-48 w-full max-w-sm object-contain sm:h-56"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 384px"
+                  className="object-contain p-3"
                 />
               </div>
             </div>

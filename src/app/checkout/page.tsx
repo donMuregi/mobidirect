@@ -2,6 +2,7 @@
 
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import {
   CheckCircle2,
@@ -15,13 +16,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { Order, formatCurrency } from '@/lib/types';
-
-// Free 1-year phone insurance promo runs through December 25th (inclusive)
-function isChristmasInsuranceFree(): boolean {
-  const now = new Date();
-  const cutoff = new Date(now.getFullYear(), 11, 25, 23, 59, 59); // Dec 25, 23:59:59
-  return now <= cutoff;
-}
+import { isChristmasInsuranceFree } from '@/lib/pricing';
 
 function CheckoutContent() {
   const searchParams = useSearchParams();
@@ -75,14 +70,14 @@ function CheckoutContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customer: { fullName, email, phone, address, city, country, postalCode },
-          paymentMethod: 'mpesa',
           mpesaCode: mpesaCode.trim() || undefined,
+          promoCode: promoCode.trim() || undefined,
           insuranceAdded: includeInsurance,
-          insuranceFee,
-          items: cart,
-          subtotal: cartSubtotal,
-          shipping,
-          discount,
+          items: cart.map((item) => ({
+            productId: item.productId,
+            variationId: item.variationId,
+            quantity: item.quantity,
+          })),
         }),
       });
 
@@ -451,11 +446,15 @@ function CheckoutContent() {
                   key={item.variationId}
                   className="flex items-center gap-3 rounded-2xl bg-white p-3 border border-slate-100"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="h-14 w-14 rounded-lg object-contain border border-slate-100 p-1"
-                  />
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-white p-1">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="56px"
+                      className="object-contain p-1"
+                    />
+                  </div>
                   <div className="flex-1 min-w-0">
                     <p className="truncate text-sm font-bold text-slate-900">{item.name}</p>
                     <p className="text-xs text-slate-500">

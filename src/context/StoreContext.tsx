@@ -1,6 +1,13 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useCallback,
+} from 'react';
 import { CartItem, Product, ProductVariation } from '@/lib/types';
 
 interface ToastMessage {
@@ -24,7 +31,6 @@ interface StoreContextValue {
   clearCompare: () => void;
   cartCount: number;
   cartSubtotal: number;
-  toasts: ToastMessage[];
   showToast: (text: string, type?: 'success' | 'info' | 'error') => void;
 }
 
@@ -34,6 +40,16 @@ const CART_KEY = 'mobidirect_cart_v1';
 const WISHLIST_KEY = 'mobidirect_wishlist_v1';
 const COMPARE_KEY = 'mobidirect_compare_v1';
 
+function safeReadStorage<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -42,18 +58,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
+  // Hydrate from localStorage asynchronously on client mount to avoid SSR mismatch and cascading sync setState
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem(CART_KEY);
-      const savedWish = localStorage.getItem(WISHLIST_KEY);
-      const savedCompare = localStorage.getItem(COMPARE_KEY);
-      if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedWish) setWishlist(JSON.parse(savedWish));
-      if (savedCompare) setCompareIds(JSON.parse(savedCompare));
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
+    const timer = setTimeout(() => {
+      setCart(safeReadStorage<CartItem[]>(CART_KEY, []));
+      setWishlist(safeReadStorage<string[]>(WISHLIST_KEY, []));
+      setCompareIds(safeReadStorage<string[]>(COMPARE_KEY, []));
+      setHydrated(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -61,7 +74,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch {
-      // ignore
+      // ignore storage errors
     }
   }, [cart, hydrated]);
 
@@ -188,30 +201,53 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const clearCompare = useCallback(() => setCompareIds([]), []);
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const cartCount = useMemo(
+    () => cart.reduce((sum, item) => sum + item.quantity, 0),
+    [cart]
+  );
+  const cartSubtotal = useMemo(
+    () => cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
+    [cart]
+  );
+
+  const contextValue = useMemo<StoreContextValue>(
+    () => ({
+      cart,
+      wishlist,
+      compareIds,
+      isCartOpen,
+      setIsCartOpen,
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart,
+      toggleWishlist,
+      toggleCompare,
+      clearCompare,
+      cartCount,
+      cartSubtotal,
+      showToast,
+    }),
+    [
+      cart,
+      wishlist,
+      compareIds,
+      isCartOpen,
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart,
+      toggleWishlist,
+      toggleCompare,
+      clearCompare,
+      cartCount,
+      cartSubtotal,
+      showToast,
+    ]
+  );
 
   return (
-    <StoreContext.Provider
-      value={{
-        cart,
-        wishlist,
-        compareIds,
-        isCartOpen,
-        setIsCartOpen,
-        addToCart,
-        updateQuantity,
-        removeFromCart,
-        clearCart,
-        toggleWishlist,
-        toggleCompare,
-        clearCompare,
-        cartCount,
-        cartSubtotal,
-        toasts,
-        showToast,
-      }}
-    >
+    <StoreContext.Provider value={contextValue}>
       {children}
       {/* Floating Toast Notifications */}
       <div className="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none">

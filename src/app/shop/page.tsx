@@ -1,14 +1,30 @@
 import React, { Suspense } from 'react';
-import { readCategories, readProducts } from '@/lib/db';
+import type { Metadata } from 'next';
+import { getCachedCategories, getCachedProducts } from '@/lib/db';
 import { ShopCatalog } from '@/components/ShopCatalog';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
-export default function ShopPage() {
-  const products = readProducts();
-  const categories = readCategories();
+export const metadata: Metadata = {
+  title: 'Shop Smartphones — MobiDirect Kenya',
+  description:
+    'Browse factory-unlocked smartphones, flagships, foldables, and flash deals in Kenya at MobiDirect.',
+};
+
+export default async function ShopPage() {
+  const [products, categories] = await Promise.all([
+    getCachedProducts(),
+    getCachedCategories(),
+  ]);
+
   return (
-    <Suspense fallback={<div className="mx-auto max-w-[1380px] p-12 text-center text-sm text-slate-500">Loading catalog...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-[1380px] p-12 text-center text-sm text-slate-500">
+          Loading catalog...
+        </div>
+      }
+    >
       <ShopCatalog products={products} categories={categories} />
     </Suspense>
   );

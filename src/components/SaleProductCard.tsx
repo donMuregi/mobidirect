@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart, ShoppingCart, Check } from 'lucide-react';
 import { Product, formatCurrency, buildWhatsAppUrl } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
@@ -22,7 +23,7 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
       }
     }
     return Array.from(map.values());
-  }, [product.variations]);
+  }, [product]);
 
   const [selectedColor, setSelectedColor] = useState(
     colorSwatches[0]?.colorName || product.variations[0]?.colorName
@@ -76,10 +77,12 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
         href={`/product/${product.slug}`}
         className="relative mb-3 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-2"
       >
-        <img
+        <Image
           src={activeVariation.image}
           alt={product.name}
-          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 280px"
+          className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
         />
       </Link>
 

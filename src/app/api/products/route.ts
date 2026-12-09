@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { readProducts, writeProducts } from '@/lib/db';
-import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { assertSameOrigin, isAdminAuthenticated } from '@/lib/admin-auth';
+import { CreateProductSchema } from '@/lib/validation';
 import { Product } from '@/lib/types';
 
 export async function GET(request: NextRequest) {
@@ -35,21 +37,26 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden origin.' }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   try {
-    const body = await request.json();
-    const products = readProducts();
-
-    if (!body.name || !body.brand || !Array.isArray(body.variations) || body.variations.length === 0) {
+    const raw = await request.json();
+    const parsed = CreateProductSchema.safeParse(raw);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Name, brand, and at least one variation are required.' },
+        { error: parsed.error.issues[0]?.message || 'Invalid product payload.' },
         { status: 400 }
       );
     }
 
-    const baseSlug = String(body.name)
+    const body = parsed.data;
+    const products = readProducts();
+
+    const baseSlug = body.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
@@ -60,73 +67,49 @@ export async function POST(request: NextRequest) {
     const newProduct: Product = {
       id: `prod-${Date.now()}`,
       slug: uniqueSlug,
-      name: String(body.name).trim(),
-      brand: String(body.brand).trim(),
-      category: body.category || 'smartphones',
-      description: String(body.description || '').trim() || 'Premium unlocked device from MobiDirect.',
-      longDescription: String(body.longDescription || '').trim() || undefined,
+      name: body.name,
+      brand: body.brand,
+      category: body.category,
+      description: body.description || 'Premium unlocked device from MobiDirect.',
+      longDescription: body.longDescription || undefined,
       specs: {
         display: body.specs?.display || '6.5" OLED 120Hz',
         chip: body.specs?.chip || 'Flagship Octa-Core',
         camera: body.specs?.camera || '50MP Pro Triple Camera',
         battery: body.specs?.battery || '5,000 mAh Fast Charge',
       },
-      finderSpecs: body.finderSpecs
-        ? {
-            ramGb: Number(body.finderSpecs.ramGb) || 8,
-            storageGb: Number(body.finderSpecs.storageGb) || 128,
-            batteryMah: Number(body.finderSpecs.batteryMah) || 5000,
-            mainCameraMp: Number(body.finderSpecs.mainCameraMp) || 50,
-            selfieCameraMp: Number(body.finderSpecs.selfieCameraMp) || 12,
-            has5g: Boolean(body.finderSpecs.has5g),
-            screenInches: Number(body.finderSpecs.screenInches) || 6.6,
-            performanceTier: Math.min(10, Math.max(1, Number(body.finderSpecs.performanceTier) || 3)),
-          }
-        : undefined,
-      rating: Number(body.rating) || 5.0,
-      reviewCount: Number(body.reviewCount) || 1,
-      isOnSale: Boolean(body.isOnSale),
+      finderSpecs: body.finderSpecs,
+      rating: body.rating ?? 5.0,
+      reviewCount: body.reviewCount ?? 1,
+      isOnSale: body.isOnSale,
       saleBadge: body.saleBadge || (body.isOnSale ? 'Flash Deal' : undefined),
       saleEndsAt: body.isOnSale
         ? body.saleEndsAt || new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString()
         : undefined,
-      isFeatured: Boolean(body.isFeatured),
-      isBestseller: Boolean(body.isBestseller ?? true),
-      isHotDeal: Boolean(body.isHotDeal),
-      soldCount: Number(body.soldCount) || 12,
-      variations: body.variations.map(
-        (
-          v: {
-            id?: string;
-            sku?: string;
-            colorName?: string;
-            colorHex?: string;
-            storage?: string;
-            ram?: string;
-            price?: number;
-            salePrice?: number;
-            stock?: number;
-            image?: string;
-          },
-          idx: number
-        ) => ({
-          id: v.id || `var-${Date.now()}-${idx}`,
-          sku: v.sku || `MD-${uniqueSlug.slice(0, 6).toUpperCase()}-${idx + 1}`,
-          colorName: v.colorName || 'Titanium',
-          colorHex: v.colorHex || '#1F2937',
-          storage: v.storage || '256GB',
-          ram: v.ram || '8GB',
-          price: Number(v.price) || 799,
-          salePrice: v.salePrice ? Number(v.salePrice) : undefined,
-          stock: Number(v.stock ?? 10),
-          image: v.image || '/images/products/iphone-17-pro-titanium.jpg',
-        })
-      ),
+      isFeatured: body.isFeatured,
+      isBestseller: body.isBestseller,
+      isHotDeal: body.isHotDeal,
+      soldCount: body.soldCount ?? 12,
+      variations: body.variations.map((v, idx) => ({
+        id: v.id || `var-${Date.now()}-${idx}`,
+        sku: v.sku || `MD-${uniqueSlug.slice(0, 6).toUpperCase()}-${idx + 1}`,
+        colorName: v.colorName,
+        colorHex: v.colorHex,
+        storage: v.storage,
+        ram: v.ram || '8GB',
+        price: v.price,
+        salePrice: v.salePrice,
+        stock: v.stock,
+        image: v.image || '/images/products/iphone-17-pro-titanium.jpg',
+      })),
       createdAt: new Date().toISOString(),
     };
 
-    const updated = [newProduct, ...products];
-    writeProducts(updated);
+    writeProducts([newProduct, ...products]);
+    revalidateTag('products', 'max');
+    revalidatePath('/');
+    revalidatePath('/shop');
+    revalidatePath('/phone-finder');
 
     return NextResponse.json({ product: newProduct }, { status: 201 });
   } catch (err) {

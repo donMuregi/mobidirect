@@ -1,13 +1,20 @@
 import React from 'react';
-import { readCategories, readHomepageSettings, readProducts } from '@/lib/db';
+import {
+  getCachedCategories,
+  getCachedHomepageSettings,
+  getCachedProducts,
+} from '@/lib/db';
 import { HomeStorefront } from '@/components/HomeStorefront';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
-export default function HomePage() {
-  const products = readProducts();
-  const categories = readCategories();
-  const homepageSettings = readHomepageSettings();
+export default async function HomePage() {
+  const [products, categories, homepageSettings] = await Promise.all([
+    getCachedProducts(),
+    getCachedCategories(),
+    getCachedHomepageSettings(),
+  ]);
+
   return (
     <HomeStorefront
       products={products}

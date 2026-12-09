@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, Tag, ShieldCheck } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { formatCurrency } from '@/lib/types';
@@ -62,9 +63,15 @@ export default function CartPage() {
             >
               <Link
                 href={`/product/${item.slug}`}
-                className="h-24 w-24 shrink-0 rounded-xl border border-slate-100 bg-white p-2"
+                className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-white p-2"
               >
-                <img src={item.image} alt={item.name} className="h-full w-full object-contain" />
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  sizes="96px"
+                  className="object-contain p-2"
+                />
               </Link>
 
               <div className="flex-1 min-w-0">

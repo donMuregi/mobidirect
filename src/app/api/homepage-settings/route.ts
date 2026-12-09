@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { readHomepageSettings, writeHomepageSettings } from '@/lib/db';
-import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { assertSameOrigin, isAdminAuthenticated } from '@/lib/admin-auth';
+import { HomepageSettingsSchema } from '@/lib/validation';
 import { HomepageSettings } from '@/lib/types';
 
 export async function GET() {
@@ -9,72 +11,75 @@ export async function GET() {
 }
 
 export async function PUT(request: NextRequest) {
+  if (!assertSameOrigin(request)) {
+    return NextResponse.json({ error: 'Forbidden origin.' }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   try {
-    const body = (await request.json()) as Partial<HomepageSettings>;
+    const raw = await request.json();
+    const parsed = HomepageSettingsSchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || 'Invalid homepage settings payload.' },
+        { status: 400 }
+      );
+    }
+
+    const body = parsed.data;
     const current = readHomepageSettings();
 
     const updated: HomepageSettings = {
-      heroSlides:
-        Array.isArray(body.heroSlides) && body.heroSlides.length > 0
-          ? body.heroSlides.map((s, idx) => ({
-              id: s.id || `slide-${Date.now()}-${idx}`,
-              tabLabel: String(s.tabLabel || `Slide ${idx + 1}`).trim(),
-              title: s.title !== undefined ? String(s.title).trim() : '',
-              subtitle: s.subtitle !== undefined ? String(s.subtitle).trim() : '',
-              ctaText: s.ctaText !== undefined ? String(s.ctaText).trim() : '',
-              ctaHref: String(s.ctaHref || '/shop').trim(),
-              image: String(s.image || '/images/hero-flagships.jpg').trim(),
-              mobileImage: s.mobileImage ? String(s.mobileImage).trim() : undefined,
-              bgClass: s.bgClass || 'bg-[#F2F4F7]',
-              fullBleed: Boolean(s.fullBleed),
-            }))
-          : current.heroSlides,
-      sidebarCategorySlugs: Array.isArray(body.sidebarCategorySlugs)
-        ? body.sidebarCategorySlugs
-        : current.sidebarCategorySlugs,
-      promoCards: Array.isArray(body.promoCards)
+      heroSlides: body.heroSlides
+        ? body.heroSlides.map((s, idx) => ({
+            id: s.id || `slide-${Date.now()}-${idx}`,
+            tabLabel: s.tabLabel,
+            title: s.title,
+            subtitle: s.subtitle,
+            ctaText: s.ctaText,
+            ctaHref: s.ctaHref || '/shop',
+            image: s.image || '/images/hero-flagships.jpg',
+            mobileImage: s.mobileImage || undefined,
+            bgClass: s.bgClass || 'bg-[#F2F4F7]',
+            fullBleed: Boolean(s.fullBleed),
+          }))
+        : current.heroSlides,
+      sidebarCategorySlugs: body.sidebarCategorySlugs ?? current.sidebarCategorySlugs,
+      promoCards: body.promoCards
         ? body.promoCards.map((c, idx) => ({
             id: c.id || `pcard-${Date.now()}-${idx}`,
-            badgeText: String(c.badgeText || 'FEATURED').trim(),
-            badgeColor: c.badgeColor || 'blue',
-            title: String(c.title || '').trim(),
-            subtitle: String(c.subtitle || '').trim(),
-            image: String(c.image || '/images/products/iphone-17-pro-orange.jpg').trim(),
-            href: String(c.href || '/shop').trim(),
-            theme: c.theme || 'light-gray',
+            badgeText: c.badgeText,
+            badgeColor: c.badgeColor,
+            title: c.title,
+            subtitle: c.subtitle,
+            image: c.image || '/images/products/iphone-17-pro-orange.jpg',
+            href: c.href || '/shop',
+            theme: c.theme,
           }))
         : current.promoCards,
-      hotDealProductIds: Array.isArray(body.hotDealProductIds)
-        ? body.hotDealProductIds
-        : current.hotDealProductIds,
-      hotDealBadgeText:
-        body.hotDealBadgeText !== undefined
-          ? String(body.hotDealBadgeText).trim()
-          : current.hotDealBadgeText,
-      bestsellerProductIds: Array.isArray(body.bestsellerProductIds)
-        ? body.bestsellerProductIds
-        : current.bestsellerProductIds,
-      flashSaleProductIds: Array.isArray(body.flashSaleProductIds)
-        ? body.flashSaleProductIds
-        : current.flashSaleProductIds,
+      hotDealProductIds: body.hotDealProductIds ?? current.hotDealProductIds,
+      hotDealBadgeText: body.hotDealBadgeText ?? current.hotDealBadgeText,
+      bestsellerProductIds: body.bestsellerProductIds ?? current.bestsellerProductIds,
+      flashSaleProductIds: body.flashSaleProductIds ?? current.flashSaleProductIds,
       promoBanner: body.promoBanner
         ? {
-            enabled: Boolean(body.promoBanner.enabled),
-            eyebrow: String(body.promoBanner.eyebrow || '').trim(),
-            title: String(body.promoBanner.title || '').trim(),
-            subtitle: String(body.promoBanner.subtitle || '').trim(),
-            ctaText: String(body.promoBanner.ctaText || 'Shop Now').trim(),
-            ctaHref: String(body.promoBanner.ctaHref || '/shop').trim(),
-            image: String(body.promoBanner.image || '/images/hero-flagships.jpg').trim(),
-            theme: body.promoBanner.theme || 'navy',
+            enabled: body.promoBanner.enabled,
+            eyebrow: body.promoBanner.eyebrow,
+            title: body.promoBanner.title,
+            subtitle: body.promoBanner.subtitle,
+            ctaText: body.promoBanner.ctaText || 'Shop Now',
+            ctaHref: body.promoBanner.ctaHref || '/shop',
+            image: body.promoBanner.image || '/images/hero-flagships.jpg',
+            theme: body.promoBanner.theme,
           }
         : current.promoBanner,
     };
 
     writeHomepageSettings(updated);
+    revalidateTag('homepage', 'max');
+    revalidatePath('/');
+
     return NextResponse.json({ settings: updated });
   } catch (err) {
     console.error('PUT /api/homepage-settings error:', err);

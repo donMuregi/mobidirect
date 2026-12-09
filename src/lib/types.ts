@@ -179,7 +179,8 @@ export function formatCurrency(amount: number): string {
   return `KSH ${formatted}`;
 }
 
-export const WHATSAPP_NUMBER = '254700000000';
+export const WHATSAPP_NUMBER =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '254759095561';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

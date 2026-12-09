@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Bell, ExternalLink, RotateCcw } from 'lucide-react';
 import {
@@ -70,31 +71,34 @@ export function PhoneFinderClient({ phones }: PhoneFinderClientProps) {
     return Array.from(new Set(phones.map((p) => p.b))).sort((a, b) => a.localeCompare(b));
   }, [phones]);
 
-  // Restore saved state from localStorage key "mdFinder"
+  // Restore saved state from localStorage key "mdFinder" asynchronously on mount
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<FinderState>;
-        const bud =
-          typeof parsed.bud === 'number' && parsed.bud >= 8000 && parsed.bud <= 90000
-            ? parsed.bud
-            : DEFAULT_FINDER_STATE.bud;
-        const use: MainUse = USE_OPTIONS.some((u) => u.key === parsed.use)
-          ? (parsed.use as MainUse)
-          : DEFAULT_FINDER_STATE.use;
-        const must: MustHave[] = Array.isArray(parsed.must)
-          ? parsed.must.filter((k): k is MustHave => MUST_OPTIONS.some((m) => m.key === k))
-          : [];
-        const brands: string[] = Array.isArray(parsed.brands)
-          ? parsed.brands.filter((b) => typeof b === 'string' && availableBrands.includes(b))
-          : [];
-        setState({ bud, use, must, brands });
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<FinderState>;
+          const bud =
+            typeof parsed.bud === 'number' && parsed.bud >= 8000 && parsed.bud <= 90000
+              ? parsed.bud
+              : DEFAULT_FINDER_STATE.bud;
+          const use: MainUse = USE_OPTIONS.some((u) => u.key === parsed.use)
+            ? (parsed.use as MainUse)
+            : DEFAULT_FINDER_STATE.use;
+          const must: MustHave[] = Array.isArray(parsed.must)
+            ? parsed.must.filter((k): k is MustHave => MUST_OPTIONS.some((m) => m.key === k))
+            : [];
+          const brands: string[] = Array.isArray(parsed.brands)
+            ? parsed.brands.filter((b) => typeof b === 'string' && availableBrands.includes(b))
+            : [];
+          setState({ bud, use, must, brands });
+        }
+      } catch {
+        // Tolerate missing or blocked storage
       }
-    } catch {
-      // Tolerate missing or blocked storage
-    }
-    setHydrated(true);
+      setHydrated(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [availableBrands]);
 
   // Persist inputs in localStorage key "mdFinder"
@@ -483,12 +487,14 @@ export function PhoneFinderClient({ phones }: PhoneFinderClientProps) {
                         {/* Product Image */}
                         <Link
                           href={phone.url}
-                          className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2 min-[1100px]:h-44 min-[1100px]:w-full"
+                          className="relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2 min-[1100px]:h-44 min-[1100px]:w-full"
                         >
-                          <img
+                          <Image
                             src={phone.image}
                             alt={`${phone.b} ${phone.m}`}
-                            className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+                            fill
+                            sizes="(max-width: 1100px) 112px, 280px"
+                            className="object-contain p-2 transition-transform duration-300 hover:scale-105"
                           />
                         </Link>
 

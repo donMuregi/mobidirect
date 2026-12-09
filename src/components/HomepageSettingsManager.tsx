@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import {
   Plus,
   Trash2,
@@ -126,28 +127,36 @@ export function HomepageSettingsManager({
     setShowSlideForm(true);
   };
 
-  const handleSlideFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setSlideImage(reader.result);
+  const uploadImageFile = async (file: File): Promise<string | null> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Image upload failed', 'error');
+        return null;
       }
-    };
-    reader.readAsDataURL(file);
+      showToast('Image uploaded & optimized to WebP!', 'success');
+      return data.url as string;
+    } catch {
+      showToast('Network error uploading image', 'error');
+      return null;
+    }
   };
 
-  const handleSlideMobileFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSlideFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setSlideMobileImage(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    const url = await uploadImageFile(file);
+    if (url) setSlideImage(url);
+  };
+
+  const handleSlideMobileFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await uploadImageFile(file);
+    if (url) setSlideMobileImage(url);
   };
 
   const handleSaveSlide = (e: React.FormEvent) => {
@@ -277,31 +286,23 @@ export function HomepageSettingsManager({
     setShowPromoCardForm(true);
   };
 
-  const handlePromoCardFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePromoCardFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setPcImage(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    const url = await uploadImageFile(file);
+    if (url) setPcImage(url);
   };
 
-  const handlePromoBannerFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePromoBannerFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setSettings((prev) => ({
-          ...prev,
-          promoBanner: { ...prev.promoBanner, image: reader.result as string },
-        }));
-      }
-    };
-    reader.readAsDataURL(file);
+    const url = await uploadImageFile(file);
+    if (url) {
+      setSettings((prev) => ({
+        ...prev,
+        promoBanner: { ...prev.promoBanner, image: url },
+      }));
+    }
   };
 
   const handleSavePromoCard = (e: React.FormEvent) => {
@@ -411,11 +412,15 @@ export function HomepageSettingsManager({
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#003B73] text-[11px] font-extrabold text-white">
                       {idx + 1}
                     </span>
-                    <img
-                      src={prod.variations[0]?.image}
-                      alt={prod.name}
-                      className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
-                    />
+                    <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
+                      <Image
+                        src={prod.variations[0]?.image || '/images/products/iphone-17-pro-titanium.jpg'}
+                        alt={prod.name}
+                        fill
+                        sizes="40px"
+                        className="object-contain p-1"
+                      />
+                    </div>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">{prod.name}</p>
                       <p className="text-[11px] text-slate-500">
@@ -625,11 +630,15 @@ export function HomepageSettingsManager({
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                   {slideMobileImage && (
-                    <img
-                      src={slideMobileImage}
-                      alt="Mobile slide preview"
-                      className="h-11 w-14 shrink-0 rounded-lg border border-slate-200 bg-white object-cover"
-                    />
+                    <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                      <Image
+                        src={slideMobileImage}
+                        alt="Mobile slide preview"
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </div>
                   )}
                   <input
                     type="text"
@@ -715,11 +724,15 @@ export function HomepageSettingsManager({
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E84C0E] text-[11px] font-extrabold text-white">
                   {idx + 1}
                 </span>
-                <img
-                  src={slide.image}
-                  alt={slide.title}
-                  className="h-12 w-16 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
-                />
+                <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
+                  <Image
+                    src={slide.image}
+                    alt={slide.title || slide.tabLabel}
+                    fill
+                    sizes="64px"
+                    className="object-contain p-1"
+                  />
+                </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-slate-900">
                     {slide.title}{' '}
@@ -831,11 +844,15 @@ export function HomepageSettingsManager({
                       {idx + 1}
                     </span>
                     {cat.image && (
-                      <img
-                        src={cat.image}
-                        alt={cat.name}
-                        className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
-                      />
+                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
+                        <Image
+                          src={cat.image}
+                          alt={cat.name}
+                          fill
+                          sizes="40px"
+                          className="object-contain p-1"
+                        />
+                      </div>
                     )}
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-slate-900">{cat.name}</p>
@@ -985,11 +1002,15 @@ export function HomepageSettingsManager({
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                   {pcImage && (
-                    <img
-                      src={pcImage}
-                      alt="Card preview"
-                      className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
-                    />
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
+                      <Image
+                        src={pcImage}
+                        alt="Card preview"
+                        fill
+                        sizes="44px"
+                        className="object-contain p-1"
+                      />
+                    </div>
                   )}
                   <select
                     value={BANNER_IMAGE_PRESETS.some((p) => p.url === pcImage) ? pcImage : ''}
@@ -1047,11 +1068,15 @@ export function HomepageSettingsManager({
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#003B73] text-[11px] font-extrabold text-white">
                   {idx + 1}
                 </span>
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
-                />
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="48px"
+                    className="object-contain p-1"
+                  />
+                </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-slate-900">
                     {card.title}{' '}
@@ -1344,11 +1369,15 @@ export function HomepageSettingsManager({
                 {settings.promoBanner.subtitle}
               </p>
             </div>
-            <img
-              src={settings.promoBanner.image}
-              alt={settings.promoBanner.title}
-              className="h-24 w-40 rounded-xl bg-white/95 object-contain p-2 shadow-sm"
-            />
+            <div className="relative h-24 w-40 shrink-0 overflow-hidden rounded-xl bg-white/95 p-2 shadow-sm">
+              <Image
+                src={settings.promoBanner.image}
+                alt={settings.promoBanner.title}
+                fill
+                sizes="160px"
+                className="object-contain p-2"
+              />
+            </div>
           </div>
         </div>
       </div>
