@@ -24,13 +24,18 @@ export async function POST(request: NextRequest) {
     const subtotal = Number(body.subtotal) || 0;
     const shipping = Number(body.shipping) || 0;
     const discount = Number(body.discount) || 0;
-    const total = Math.max(0, subtotal + shipping - discount);
+    const insuranceAdded = Boolean(body.insuranceAdded);
+    const insuranceFee = insuranceAdded ? Number(body.insuranceFee) || 0 : 0;
+    const total = Math.max(0, subtotal + shipping + insuranceFee - discount);
 
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
       orderNumber: `MD-${Math.floor(100000 + Math.random() * 900000)}`,
       customer: body.customer,
-      paymentMethod: body.paymentMethod || 'card',
+      paymentMethod: 'mpesa',
+      mpesaCode: body.mpesaCode ? String(body.mpesaCode).trim().toUpperCase() : undefined,
+      insuranceAdded,
+      insuranceFee,
       items: body.items,
       subtotal,
       shipping,

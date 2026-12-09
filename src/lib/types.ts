@@ -142,7 +142,10 @@ export interface Order {
   id: string;
   orderNumber: string;
   customer: OrderCustomer;
-  paymentMethod: 'card' | 'mpesa' | 'cod';
+  paymentMethod: 'mpesa';
+  mpesaCode?: string;
+  insuranceAdded?: boolean;
+  insuranceFee?: number;
   items: CartItem[];
   subtotal: number;
   shipping: number;

@@ -1366,6 +1366,20 @@ export function AdminDashboard({
                           <strong>{item.quantity}×</strong> {item.name} ({item.colorName}, {item.storage})
                         </p>
                       ))}
+                      {ord.insuranceAdded && (
+                        <p className="mt-1 text-[11px] font-bold text-emerald-700">
+                          + 1-Year Phone Insurance (
+                          {ord.insuranceFee && ord.insuranceFee > 0
+                            ? formatCurrency(ord.insuranceFee)
+                            : 'FREE Promo'}
+                          )
+                        </p>
+                      )}
+                      {ord.mpesaCode && (
+                        <p className="mt-0.5 font-mono text-[11px] text-[#003B73]">
+                          M-Pesa: {ord.mpesaCode}
+                        </p>
+                      )}
                     </td>
                     <td className="p-4 font-extrabold text-[#E84C0E]">
                       {formatCurrency(ord.total)}

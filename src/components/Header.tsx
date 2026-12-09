@@ -67,7 +67,7 @@ export function Header() {
       <div className="bg-[#F6F7F9] border-b border-[#EAECEF]">
         <div className="mx-auto flex max-w-[1380px] items-center justify-between px-4 py-1.5 text-[11px] font-medium text-slate-600 sm:px-6">
           <p className="tracking-wide uppercase">
-            FAST NATIONWIDE DELIVERY ACROSS KENYA · 2-YEAR WARRANTY
+            CHRISTMAS SPECIAL: <strong className="text-[#E84C0E]">FREE 1-YEAR PHONE INSURANCE</strong> UNTIL DEC 25TH · PAYBILL <strong className="text-[#003B73]">247 247</strong>
           </p>
           <div className="hidden items-center gap-5 sm:flex">
             <Link href="/shop?sale=true" className="hover:text-[#E84C0E] transition-colors">
