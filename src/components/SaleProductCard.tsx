@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Flame, Heart, ShoppingCart, Check } from 'lucide-react';
+import { Heart, ShoppingCart, Check } from 'lucide-react';
 import { Product, formatCurrency, buildWhatsAppUrl } from '@/lib/types';
 import { useStore } from '@/context/StoreContext';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -53,10 +53,9 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
     <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E84C0E]/20 bg-white p-4 shadow-[0_4px_20px_rgba(232,76,14,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E84C0E]/45 hover:shadow-[0_14px_34px_rgba(232,76,14,0.12)]">
       {/* Top Deal Strip */}
       <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1 rounded-full bg-[#E84C0E] px-2.5 py-1 text-[11px] font-bold tracking-wide text-white">
-          <Flame className="h-3 w-3 fill-white" />
-          <span>{product.saleBadge || `-${discountPct}% OFF`}</span>
-        </div>
+        <span className="inline-flex items-center rounded-full bg-[#E84C0E] px-2.5 py-1 text-[11px] font-bold tracking-wide text-white">
+          -{discountPct}% OFF
+        </span>
 
         <button
           type="button"
@@ -121,55 +120,55 @@ export function SaleProductCard({ product }: SaleProductCardProps) {
         <span className="text-[11px] font-semibold text-slate-500">{activeVariation.storage}</span>
       </div>
 
-      {/* Price + Add to Cart Button */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-        <div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-extrabold text-[#E84C0E]">
-              {formatCurrency(salePrice)}
-            </span>
-            <span className="text-xs font-medium text-slate-400 line-through">
-              {formatCurrency(activeVariation.price)}
-            </span>
-          </div>
+      {/* Price */}
+      <div className="mt-auto border-t border-slate-100 pt-3">
+        <div className="flex items-baseline gap-2">
+          <span className="text-lg font-extrabold text-[#E84C0E]">
+            {formatCurrency(salePrice)}
+          </span>
+          <span className="text-xs font-medium text-slate-400 line-through">
+            {formatCurrency(activeVariation.price)}
+          </span>
         </div>
+      </div>
 
+      {/* Stacked Full-Width Pill Buttons: Add to Cart (Logo Navy) on top of Buy on WhatsApp */}
+      <div className="mt-3 flex flex-col gap-2">
         <button
           type="button"
           onClick={handleQuickAdd}
           disabled={activeVariation.stock <= 0}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-white transition-all ${
+          className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors disabled:opacity-50 ${
             justAdded
               ? 'bg-emerald-600'
-              : 'bg-[#003B73] hover:bg-[#E84C0E]'
+              : 'bg-[#003B73] hover:bg-[#002C57]'
           }`}
         >
           {justAdded ? (
             <>
-              <Check className="h-3.5 w-3.5" />
-              Added
+              <Check className="h-3.5 w-3.5 shrink-0" />
+              <span>Added to Cart</span>
             </>
           ) : (
             <>
-              <ShoppingCart className="h-3.5 w-3.5" />
-              Add
+              <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+              <span>Add to Cart</span>
             </>
           )}
         </button>
-      </div>
 
-      {/* Full-width Buy on WhatsApp Button */}
-      <a
-        href={buildWhatsAppUrl(
-          `Hi MobiDirect, I'd like to grab the flash deal on ${product.name} (${activeVariation.colorName}, ${activeVariation.storage}) for ${formatCurrency(salePrice)}.`
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
-      >
-        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-        <span>Buy on WhatsApp</span>
-      </a>
+        <a
+          href={buildWhatsAppUrl(
+            `Hi MobiDirect, I'd like to grab the flash deal on ${product.name} (${activeVariation.colorName}, ${activeVariation.storage}) for ${formatCurrency(salePrice)}.`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
+        >
+          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+          <span>Buy on WhatsApp</span>
+        </a>
+      </div>
     </div>
   );
 }

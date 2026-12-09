@@ -155,50 +155,61 @@ export function ProductCard({ product }: ProductCardProps) {
         </span>
       </div>
 
-      {/* Divider + Price + Quick Add to Cart */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#F1F3F5] pt-3">
-        <div className="flex flex-col">
+      {/* Price */}
+      <div className="mt-auto border-t border-[#F1F3F5] pt-3">
+        <div className="flex items-baseline gap-2">
+          <span
+            className={`text-[16px] font-extrabold ${
+              hasSale ? 'text-[#E84C0E]' : 'text-slate-900'
+            }`}
+          >
+            {formatCurrency(displayPrice)}
+          </span>
           {hasSale && (
             <span className="text-[11px] font-medium text-slate-400 line-through">
               {formatCurrency(activeVariation.price)}
             </span>
           )}
-          <span
-            className={`text-[15px] font-extrabold ${
-              hasSale ? 'text-[#E84C0E]' : 'text-[#003B73]'
-            }`}
-          >
-            {formatCurrency(displayPrice)}
-          </span>
         </div>
+      </div>
 
+      {/* Stacked Full-Width Pill Buttons: Add to Cart (Logo Navy) on top of Buy on WhatsApp */}
+      <div className="mt-3 flex flex-col gap-2">
         <button
           type="button"
           onClick={handleQuickAdd}
           disabled={activeVariation.stock <= 0}
-          aria-label="Add to cart"
-          className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
+          className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors disabled:opacity-50 ${
             justAdded
-              ? 'border-emerald-500 bg-emerald-500 text-white'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#E84C0E] hover:bg-[#E84C0E] hover:text-white'
+              ? 'bg-emerald-600'
+              : 'bg-[#003B73] hover:bg-[#002C57]'
           }`}
         >
-          {justAdded ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
+          {justAdded ? (
+            <>
+              <Check className="h-3.5 w-3.5 shrink-0" />
+              <span>Added to Cart</span>
+            </>
+          ) : (
+            <>
+              <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+              <span>Add to Cart</span>
+            </>
+          )}
         </button>
-      </div>
 
-      {/* Full-width Buy on WhatsApp Button */}
-      <a
-        href={buildWhatsAppUrl(
-          `Hi MobiDirect, I'm interested in ${product.name} (${activeVariation.colorName}, ${activeVariation.storage}) listed at ${formatCurrency(displayPrice)}.`
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
-      >
-        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-        <span>Buy on WhatsApp</span>
-      </a>
+        <a
+          href={buildWhatsAppUrl(
+            `Hi MobiDirect, I'm interested in ${product.name} (${activeVariation.colorName}, ${activeVariation.storage}) listed at ${formatCurrency(displayPrice)}.`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors hover:bg-[#1EB858]"
+        >
+          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+          <span>Buy on WhatsApp</span>
+        </a>
+      </div>
     </div>
   );
 }

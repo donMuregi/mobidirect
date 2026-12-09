@@ -11,12 +11,13 @@ export interface Category {
 export interface HeroSlide {
   id: string;
   tabLabel: string;
-  title: string;
-  subtitle: string;
-  ctaText: string;
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
   ctaHref: string;
   image: string;
   bgClass?: string;
+  fullBleed?: boolean;
 }
 
 export interface PromoBanner {

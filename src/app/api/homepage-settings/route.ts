@@ -22,12 +22,13 @@ export async function PUT(request: NextRequest) {
           ? body.heroSlides.map((s, idx) => ({
               id: s.id || `slide-${Date.now()}-${idx}`,
               tabLabel: String(s.tabLabel || `Slide ${idx + 1}`).trim(),
-              title: String(s.title || '').trim(),
-              subtitle: String(s.subtitle || '').trim(),
-              ctaText: String(s.ctaText || 'Buy Now').trim(),
+              title: s.title !== undefined ? String(s.title).trim() : '',
+              subtitle: s.subtitle !== undefined ? String(s.subtitle).trim() : '',
+              ctaText: s.ctaText !== undefined ? String(s.ctaText).trim() : '',
               ctaHref: String(s.ctaHref || '/shop').trim(),
               image: String(s.image || '/images/hero-flagships.jpg').trim(),
               bgClass: s.bgClass || 'bg-[#F2F4F7]',
+              fullBleed: Boolean(s.fullBleed),
             }))
           : current.heroSlides,
       sidebarCategorySlugs: Array.isArray(body.sidebarCategorySlugs)

@@ -4,7 +4,7 @@
     "slug": "apple-iphone-17-pro",
     "name": "Apple iPhone 17 Pro",
     "brand": "Apple",
-    "category": "flagships",
+    "category": "samsung",
     "description": "Forged in aerospace-grade titanium with the next-gen A19 Pro chip, pro-level 48MP Fusion triple camera system, and all-day battery life.",
     "specs": {
       "display": "6.3\" Super Retina XDR 120Hz",
@@ -73,7 +73,7 @@
     "slug": "apple-iphone-17-pro-max",
     "name": "Apple iPhone 17 Pro Max",
     "brand": "Apple",
-    "category": "flagships",
+    "category": "samsung",
     "description": "The ultimate iPhone experience with an expansive 6.9-inch ProMotion OLED display, studio-grade 4K120 Dolby Vision video, and titanium durability.",
     "specs": {
       "display": "6.9\" Super Retina XDR 120Hz",
@@ -125,7 +125,7 @@
     "slug": "samsung-galaxy-z-fold-7",
     "name": "Samsung Galaxy Z Fold 7",
     "brand": "Samsung",
-    "category": "foldables",
+    "category": "infinix",
     "description": "Ultra-thin precision hinge meets a breathtaking 7.8-inch Dynamic AMOLED 2X inner canvas. Built for multitasking, Galaxy AI, and desktop-class productivity.",
     "specs": {
       "display": "7.8\" Inner + 6.4\" Cover AMOLED 120Hz",
@@ -183,7 +183,7 @@
     "slug": "google-pixel-10-pro",
     "name": "Google Pixel 10 Pro",
     "brand": "Google",
-    "category": "flagships",
+    "category": "samsung",
     "description": "Powered by Google Tensor G5 with Gemini built in. Capture astonishing portraits and nightscapes with the signature pro camera visor and 7 years of OS updates.",
     "specs": {
       "display": "6.3\" Super Actua LTPO 120Hz",
@@ -241,7 +241,7 @@
     "slug": "nothing-phone-3",
     "name": "Nothing Phone (3)",
     "brand": "Nothing",
-    "category": "smartphones",
+    "category": "oppo",
     "description": "Iconic transparent industrial design with the evolved Glyph Interface, silky 120Hz OLED display, and bloat-free Nothing OS 3.5.",
     "specs": {
       "display": "6.7\" Flexible LTPO AMOLED 120Hz",
@@ -299,7 +299,7 @@
     "slug": "apple-iphone-17",
     "name": "Apple iPhone 17",
     "brand": "Apple",
-    "category": "smartphones",
+    "category": "oppo",
     "description": "Refined aluminum design with Ceramic Shield, vibrant 120Hz display, and a 48MP Dual Fusion camera system built for everyday brilliance.",
     "specs": {
       "display": "6.3\" Super Retina XDR 120Hz",
@@ -351,7 +351,7 @@
     "slug": "samsung-galaxy-s25-ultra",
     "name": "Samsung Galaxy S25 Ultra",
     "brand": "Samsung",
-    "category": "flagships",
+    "category": "samsung",
     "description": "Titanium armor frame with integrated S Pen, 200MP pro-grade zoom camera, anti-reflective Gorilla Armor 2 display, and next-gen Galaxy AI.",
     "specs": {
       "display": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
@@ -409,7 +409,7 @@
     "slug": "google-pixel-10a",
     "name": "Google Pixel 10a",
     "brand": "Google",
-    "category": "budget",
+    "category": "tecno",
     "description": "Flagship AI smarts and Google camera magic at an unbeatable everyday price. Crisp OLED screen, IP67 water resistance, and multi-day battery.",
     "specs": {
       "display": "6.1\" Actua OLED 120Hz",

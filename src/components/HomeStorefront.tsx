@@ -159,59 +159,144 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
         </aside>
 
         {/* Center: Main Hero Carousel Banner */}
-        {slide && (
-          <div
-            className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
-              slide.bgClass || 'bg-[#F2F4F7]'
-            } p-6 sm:p-8 min-h-[430px]`}
-          >
-            <div className="relative z-10 text-center">
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
-                {slide.title}
-              </h1>
-              <p className="mt-1.5 text-sm font-medium text-slate-500 sm:text-base">
-                {slide.subtitle}
-              </p>
-              <div className="mt-4">
-                <Link
-                  href={slide.ctaHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E84C0E] px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-all hover:bg-[#D04109] hover:scale-[1.02]"
-                >
-                  {slide.ctaText}
-                </Link>
-              </div>
-            </div>
+        {slide && (() => {
+          const hasText = Boolean(slide.title || slide.subtitle || slide.ctaText);
+          const isFullBleed = Boolean(slide.fullBleed || !hasText);
 
-            <div className="relative mx-auto my-4 flex h-56 w-full max-w-lg items-center justify-center sm:h-64">
-              <img
-                src={slide.image}
-                alt={slide.title}
-                className="h-full w-full object-contain transition-all duration-500"
-              />
-            </div>
-
-            {/* Bottom Interactive Slide Tabs */}
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-5 border-t border-slate-200/70 pt-3">
-              {slides.map((s, idx) => {
-                const isActive = idx === safeSlideIdx;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActiveSlide(idx)}
-                    className={`pb-1 text-xs font-bold transition-all sm:text-[13px] ${
-                      isActive
-                        ? 'border-b-2 border-[#003B73] text-[#003B73]'
-                        : 'text-slate-400 hover:text-slate-700'
-                    }`}
+          return (
+            <div
+              className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
+                slide.bgClass || 'bg-[#F2F4F7]'
+              } ${isFullBleed ? 'p-0' : 'p-6 sm:p-8'} min-h-[460px]`}
+            >
+              {isFullBleed ? (
+                <>
+                  {/* Full-bleed edge-to-edge banner image */}
+                  <Link
+                    href={slide.ctaHref || '/shop'}
+                    className="absolute inset-0 block h-full w-full"
+                    aria-label={slide.title || slide.tabLabel}
                   >
-                    {s.tabLabel}
-                  </button>
-                );
-              })}
+                    <img
+                      src={slide.image}
+                      alt={slide.title || slide.tabLabel}
+                      className="h-full w-full object-cover transition-all duration-500"
+                    />
+                  </Link>
+
+                  {/* Optional overlay text if user chooses to add text on top of full-bleed banner */}
+                  {hasText && (
+                    <div className="pointer-events-none relative z-10 flex flex-1 flex-col items-center justify-start bg-gradient-to-b from-slate-950/55 via-slate-950/15 to-transparent p-6 text-center sm:p-8">
+                      {slide.title && (
+                        <h1 className="text-2xl font-extrabold tracking-tight text-white drop-shadow-xs sm:text-3xl lg:text-[34px]">
+                          {slide.title}
+                        </h1>
+                      )}
+                      {slide.subtitle && (
+                        <p className="mt-1.5 text-sm font-medium text-white/90 sm:text-base">
+                          {slide.subtitle}
+                        </p>
+                      )}
+                      {slide.ctaText && (
+                        <div className="pointer-events-auto mt-4">
+                          <Link
+                            href={slide.ctaHref || '/shop'}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#E84C0E] px-6 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#D04109]"
+                          >
+                            {slide.ctaText}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Floating Bottom Interactive Slide Tabs */}
+                  {slides.length > 1 && (
+                    <div className="relative z-10 mt-auto flex justify-center pb-4">
+                      <div className="inline-flex flex-wrap items-center justify-center gap-4 rounded-full bg-white/90 px-5 py-2 shadow-md backdrop-blur-sm">
+                        {slides.map((s, idx) => {
+                          const isActive = idx === safeSlideIdx;
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              onClick={() => setActiveSlide(idx)}
+                              className={`pb-0.5 text-xs font-bold transition-all sm:text-[13px] ${
+                                isActive
+                                  ? 'border-b-2 border-[#003B73] text-[#003B73]'
+                                  : 'text-slate-500 hover:text-slate-800'
+                              }`}
+                            >
+                              {s.tabLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {hasText && (
+                    <div className="relative z-10 text-center">
+                      {slide.title && (
+                        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px]">
+                          {slide.title}
+                        </h1>
+                      )}
+                      {slide.subtitle && (
+                        <p className="mt-1.5 text-sm font-medium text-slate-500 sm:text-base">
+                          {slide.subtitle}
+                        </p>
+                      )}
+                      {slide.ctaText && (
+                        <div className="mt-4">
+                          <Link
+                            href={slide.ctaHref || '/shop'}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#E84C0E] px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-[#E84C0E]/20 transition-all hover:bg-[#D04109] hover:scale-[1.02]"
+                          >
+                            {slide.ctaText}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="relative mx-auto my-4 flex h-56 w-full max-w-lg items-center justify-center sm:h-64">
+                    <img
+                      src={slide.image}
+                      alt={slide.title || slide.tabLabel}
+                      className="h-full w-full object-contain transition-all duration-500"
+                    />
+                  </div>
+
+                  {/* Bottom Interactive Slide Tabs */}
+                  {slides.length > 1 && (
+                    <div className="relative z-10 flex flex-wrap items-center justify-center gap-5 border-t border-slate-200/70 pt-3">
+                      {slides.map((s, idx) => {
+                        const isActive = idx === safeSlideIdx;
+                        return (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setActiveSlide(idx)}
+                            className={`pb-1 text-xs font-bold transition-all sm:text-[13px] ${
+                              isActive
+                                ? 'border-b-2 border-[#003B73] text-[#003B73]'
+                                : 'text-slate-400 hover:text-slate-700'
+                            }`}
+                          >
+                            {s.tabLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
+              )}
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Right: Hot Deals Offer Slot with Live Countdown */}
         {hotDealProduct && (

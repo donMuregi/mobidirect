@@ -68,6 +68,7 @@ export function HomepageSettingsManager({
   const [slideCtaHref, setSlideCtaHref] = useState('/shop');
   const [slideImage, setSlideImage] = useState('/images/hero-flagships.jpg');
   const [slideBgClass, setSlideBgClass] = useState('bg-[#F2F4F7]');
+  const [slideFullBleed, setSlideFullBleed] = useState(true);
 
   // Product picker dropdown states
   const [selectedOfferAdd, setSelectedOfferAdd] = useState('');
@@ -102,37 +103,52 @@ export function HomepageSettingsManager({
     setSlideTabLabel('');
     setSlideTitle('');
     setSlideSubtitle('');
-    setSlideCtaText('Buy Now');
+    setSlideCtaText('');
     setSlideCtaHref('/shop');
     setSlideImage('/images/hero-flagships.jpg');
     setSlideBgClass('bg-[#F2F4F7]');
+    setSlideFullBleed(true);
   };
 
   const openEditSlide = (slide: HeroSlide) => {
     setEditingSlideId(slide.id);
     setSlideTabLabel(slide.tabLabel);
-    setSlideTitle(slide.title);
-    setSlideSubtitle(slide.subtitle);
-    setSlideCtaText(slide.ctaText);
+    setSlideTitle(slide.title || '');
+    setSlideSubtitle(slide.subtitle || '');
+    setSlideCtaText(slide.ctaText || '');
     setSlideCtaHref(slide.ctaHref);
     setSlideImage(slide.image);
     setSlideBgClass(slide.bgClass || 'bg-[#F2F4F7]');
+    setSlideFullBleed(Boolean(slide.fullBleed));
     setShowSlideForm(true);
+  };
+
+  const handleSlideFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSlideImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveSlide = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!slideTitle.trim() || !slideTabLabel.trim()) return;
+    if (!slideTabLabel.trim()) return;
 
     const newSlide: HeroSlide = {
       id: editingSlideId || `slide-${Date.now()}`,
       tabLabel: slideTabLabel.trim(),
       title: slideTitle.trim(),
       subtitle: slideSubtitle.trim(),
-      ctaText: slideCtaText.trim() || 'Buy Now',
+      ctaText: slideCtaText.trim(),
       ctaHref: slideCtaHref.trim() || '/shop',
       image: slideImage.trim() || '/images/hero-flagships.jpg',
       bgClass: slideBgClass,
+      fullBleed: slideFullBleed,
     };
 
     const nextSlides = editingSlideId
@@ -475,33 +491,38 @@ export function HomepageSettingsManager({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-600">Headline Title *</label>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Headline Title (optional)
+                </label>
                 <input
-                  required
                   type="text"
                   value={slideTitle}
                   onChange={(e) => setSlideTitle(e.target.value)}
-                  placeholder="e.g. Meet Google Pixel 10 Pro"
+                  placeholder="Leave blank for image-only banner"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-600">Subtitle</label>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Subtitle (optional)
+                </label>
                 <input
                   type="text"
                   value={slideSubtitle}
                   onChange={(e) => setSlideSubtitle(e.target.value)}
-                  placeholder="Short tagline under the title"
+                  placeholder="Optional tagline under title"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-600">Button Text</label>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Button Text (optional)
+                </label>
                 <input
                   type="text"
                   value={slideCtaText}
                   onChange={(e) => setSlideCtaText(e.target.value)}
-                  placeholder="Buy Now"
+                  placeholder="Leave blank to hide button"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#003B73]"
                 />
               </div>
@@ -516,7 +537,9 @@ export function HomepageSettingsManager({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-600">Slide Image</label>
+                <label className="mb-1 block text-[11px] font-bold text-slate-600">
+                  Slide Banner Image (Recommended: 1320 × 920 px · 10:7)
+                </label>
                 <div className="flex gap-1.5">
                   <select
                     value={
@@ -536,34 +559,56 @@ export function HomepageSettingsManager({
                   </select>
                   <input
                     type="text"
-                    value={slideImage}
+                    value={slideImage.startsWith('data:') ? '' : slideImage}
                     onChange={(e) => setSlideImage(e.target.value)}
                     placeholder="/images/..."
                     className="w-1/2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs outline-none focus:border-[#003B73]"
                   />
                 </div>
+                <label className="mt-1.5 inline-flex cursor-pointer items-center rounded-lg border border-dashed border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#003B73] hover:border-[#E84C0E] hover:text-[#E84C0E]">
+                  <span>Upload Banner Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleSlideFileUpload}
+                    className="hidden"
+                  />
+                </label>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <div className="flex items-center gap-3 text-xs">
-                <span className="font-bold text-slate-600">Background:</span>
-                <label className="inline-flex items-center gap-1 cursor-pointer">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-4 text-xs">
+                <label className="inline-flex items-center gap-1.5 font-bold text-[#003B73] cursor-pointer">
                   <input
-                    type="radio"
-                    checked={slideBgClass === 'bg-[#F2F4F7]'}
-                    onChange={() => setSlideBgClass('bg-[#F2F4F7]')}
+                    type="checkbox"
+                    checked={slideFullBleed}
+                    onChange={(e) => setSlideFullBleed(e.target.checked)}
+                    className="h-4 w-4 accent-[#E84C0E]"
                   />
-                  Studio Gray
+                  Fill entire slider (full-bleed banner)
                 </label>
-                <label className="inline-flex items-center gap-1 cursor-pointer">
-                  <input
-                    type="radio"
-                    checked={slideBgClass === 'bg-white'}
-                    onChange={() => setSlideBgClass('bg-white')}
-                  />
-                  Pure White
-                </label>
+                {!slideFullBleed && (
+                  <>
+                    <span className="font-bold text-slate-600">Background:</span>
+                    <label className="inline-flex items-center gap-1 cursor-pointer">
+                      <input
+                        type="radio"
+                        checked={slideBgClass === 'bg-[#F2F4F7]'}
+                        onChange={() => setSlideBgClass('bg-[#F2F4F7]')}
+                      />
+                      Studio Gray
+                    </label>
+                    <label className="inline-flex items-center gap-1 cursor-pointer">
+                      <input
+                        type="radio"
+                        checked={slideBgClass === 'bg-white'}
+                        onChange={() => setSlideBgClass('bg-white')}
+                      />
+                      Pure White
+                    </label>
+                  </>
+                )}
               </div>
               <button
                 type="submit"
