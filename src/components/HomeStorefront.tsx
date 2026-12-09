@@ -128,19 +128,19 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 space-y-14 sm:space-y-16">
       {/* HERO BENTO GRID (3-Column Woodmart Layout) */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-[265px_minmax(0,1fr)_370px]">
+      <section className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[245px_minmax(0,1fr)_300px]">
         {/* Left: Vertical Category Sidebar */}
-        <aside className="hidden lg:flex flex-col rounded-2xl bg-[#F6F7F9] p-3 border border-[#EAECEF]">
-          <nav className="flex flex-col gap-2">
+        <aside className="hidden lg:flex flex-col justify-center rounded-2xl bg-[#F6F7F9] p-3 border border-[#EAECEF]">
+          <nav className="flex flex-col gap-3.5">
             {dynamicSidebarLinks.map((cat) => {
               const Icon = cat.icon;
               return (
                 <Link
                   key={cat.label}
                   href={cat.href}
-                  className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-[15px] font-bold leading-snug text-slate-800 transition-all hover:bg-white hover:text-[#E84C0E] hover:shadow-xs"
+                  className="group flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-[14.5px] font-bold leading-snug text-slate-800 transition-all hover:bg-white hover:text-[#E84C0E] hover:shadow-xs"
                 >
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 text-[#003B73] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 text-[#003B73] shadow-xs transition-transform duration-300 group-hover:scale-105">
                     {cat.image ? (
                       <img
                         src={cat.image}
@@ -148,7 +148,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                         className="h-full w-full scale-110 object-contain"
                       />
                     ) : (
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-6 w-6" />
                     )}
                   </span>
                   <span>{cat.label}</span>
@@ -165,9 +165,9 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
           return (
             <div
-              className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
+              className={`relative min-w-0 w-full flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAECEF] ${
                 slide.bgClass || 'bg-[#F2F4F7]'
-              } ${isFullBleed ? 'p-0' : 'p-6 sm:p-8'} min-h-[460px]`}
+              } ${isFullBleed ? 'p-0 min-h-[380px]' : 'p-5 sm:p-6 min-h-[380px]'}`}
             >
               {isFullBleed ? (
                 <>
@@ -300,8 +300,8 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
 
         {/* Right: Hot Deals Offer Slot with Live Countdown */}
         {hotDealProduct && (
-          <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-white p-4 shadow-xs">
-            <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-white p-3.5 shadow-xs">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Flame className="h-4 w-4 fill-[#E84C0E] text-[#E84C0E]" />
                 <h2 className="text-base font-extrabold text-slate-900">Hot Deals</h2>
@@ -314,7 +314,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
             {/* Featured Deal Image Card */}
             <Link
               href={`/product/${hotDealProduct.slug}`}
-              className="group relative mb-4 flex-1 overflow-hidden rounded-2xl bg-slate-900 min-h-[250px]"
+              className="group relative mb-3 flex-1 overflow-hidden rounded-2xl bg-slate-900 min-h-[165px]"
             >
               <img
                 src={hotDealProduct.variations[0]?.image}
