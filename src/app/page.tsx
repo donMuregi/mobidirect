@@ -15,9 +15,15 @@ export default async function HomePage() {
     getCachedHomepageSettings(),
   ]);
 
+  // Strip heavy PDP-only longDescription from the homepage RSC payload
+  const lightProducts = products.map(({ longDescription: _omit, ...rest }) => {
+    void _omit;
+    return rest;
+  });
+
   return (
     <HomeStorefront
-      products={products}
+      products={lightProducts}
       categories={categories}
       settings={homepageSettings}
     />

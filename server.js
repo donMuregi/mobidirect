@@ -1,4 +1,9 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+// Enforce standard production mode and keep OS thread count minimal on CloudLinux shared hosting
+process.env.NODE_ENV = 'production';
+process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || '2';
+process.env.VIPS_CONCURRENCY = process.env.VIPS_CONCURRENCY || '1';
+
 const { createServer } = require('http');
 const { parse } = require('url');
 const next = require('next');

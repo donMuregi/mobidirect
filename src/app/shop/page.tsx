@@ -17,6 +17,12 @@ export default async function ShopPage() {
     getCachedCategories(),
   ]);
 
+  // Strip heavy PDP-only longDescription from the shop catalog RSC payload
+  const lightProducts = products.map(({ longDescription: _omit, ...rest }) => {
+    void _omit;
+    return rest;
+  });
+
   return (
     <Suspense
       fallback={
@@ -25,7 +31,7 @@ export default async function ShopPage() {
         </div>
       }
     >
-      <ShopCatalog products={products} categories={categories} />
+      <ShopCatalog products={lightProducts} categories={categories} />
     </Suspense>
   );
 }
