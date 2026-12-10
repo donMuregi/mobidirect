@@ -136,6 +136,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             colorHex: variation.colorHex,
             storage: variation.storage,
             ram: variation.ram,
+            warranty: variation.warranty,
             image: variation.image,
             unitPrice,
             originalPrice,
@@ -144,7 +145,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           },
         ];
       });
-      showToast(`Added ${product.name} (${variation.colorName}, ${variation.storage}) to cart`);
+      const labelParts = [
+        variation.storage,
+        variation.warranty ? `${variation.warranty} Warranty` : '',
+        variation.colorName && variation.colorName !== 'Standard' ? variation.colorName : '',
+      ].filter(Boolean);
+      showToast(`Added ${product.name} (${labelParts.join(', ')}) to cart`);
     },
     [showToast]
   );

@@ -107,14 +107,24 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
-                      <span
-                        className="inline-block h-2.5 w-2.5 rounded-full border border-slate-300"
-                        style={{ backgroundColor: item.colorHex }}
-                      />
-                      <span>{item.colorName}</span>
-                      <span>·</span>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                      {item.colorName && item.colorName !== 'Standard' && (
+                        <>
+                          <span
+                            className="inline-block h-2.5 w-2.5 rounded-full border border-slate-300"
+                            style={{ backgroundColor: item.colorHex }}
+                          />
+                          <span>{item.colorName}</span>
+                          <span>·</span>
+                        </>
+                      )}
                       <span className="font-semibold text-slate-700">{item.storage}</span>
+                      {item.warranty && (
+                        <>
+                          <span>·</span>
+                          <span className="font-medium text-slate-600">{item.warranty} Warranty</span>
+                        </>
+                      )}
                     </div>
 
                     <div className="mt-auto flex items-center justify-between pt-2">

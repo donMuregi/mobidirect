@@ -28,6 +28,7 @@ export const ProductVariationSchema = z.object({
     .regex(/^#[0-9a-fA-F]{3,8}$/, 'Invalid hex color'),
   storage: z.string().trim().min(1).max(40),
   ram: z.string().trim().max(40).optional(),
+  warranty: z.string().trim().max(60).optional(),
   price: z.coerce.number().positive().max(5000000),
   salePrice: z.coerce.number().positive().max(5000000).optional(),
   stock: z.coerce.number().int().min(0).max(100000),

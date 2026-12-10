@@ -83,15 +83,27 @@ export default function CartPage() {
                   {item.name}
                 </Link>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span
-                    className="inline-block h-3 w-3 rounded-full border border-slate-300"
-                    style={{ backgroundColor: item.colorHex }}
-                  />
-                  <span className="font-medium text-slate-700">{item.colorName}</span>
-                  <span>·</span>
+                  {item.colorName && item.colorName !== 'Standard' && (
+                    <>
+                      <span
+                        className="inline-block h-3 w-3 rounded-full border border-slate-300"
+                        style={{ backgroundColor: item.colorHex }}
+                      />
+                      <span className="font-medium text-slate-700">{item.colorName}</span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
                     {item.storage}
                   </span>
+                  {item.warranty && (
+                    <>
+                      <span>·</span>
+                      <span className="rounded bg-blue-50 px-2 py-0.5 font-semibold text-[#003B73]">
+                        {item.warranty} Warranty
+                      </span>
+                    </>
+                  )}
                   <span>·</span>
                   <span className="font-mono text-[11px]">{item.sku}</span>
                 </div>

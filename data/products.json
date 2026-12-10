@@ -339,35 +339,38 @@
       {
         "id": "var-wc-15622",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "4GB",
         "price": 22500,
         "stock": 10,
-        "image": "/images/catalog/wc-f2819a951811.webp"
+        "image": "/images/catalog/wc-f2819a951811.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-15623",
         "sku": "MD-SAMSUN-2",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 20500,
         "stock": 0,
-        "image": "/images/catalog/wc-f2819a951811.webp"
+        "image": "/images/catalog/wc-f2819a951811.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-17417",
         "sku": "MD-SAMSUN-3",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 20500,
         "stock": 0,
-        "image": "/images/catalog/wc-f2819a951811.webp"
+        "image": "/images/catalog/wc-f2819a951811.webp",
+        "warranty": "Dubai"
       }
     ],
     "createdAt": "2026-12-10T02:12:06.597Z"
@@ -406,46 +409,50 @@
       {
         "id": "var-wc-19765",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 111500,
         "stock": 10,
-        "image": "/images/catalog/wc-c47a6c0881eb.webp"
+        "image": "/images/catalog/wc-c47a6c0881eb.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-19766",
         "sku": "MD-SAMSUN-2",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 115999,
         "stock": 10,
-        "image": "/images/catalog/wc-c47a6c0881eb.webp"
+        "image": "/images/catalog/wc-c47a6c0881eb.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-19767",
         "sku": "MD-SAMSUN-3",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 119000,
         "stock": 10,
-        "image": "/images/catalog/wc-c47a6c0881eb.webp"
+        "image": "/images/catalog/wc-c47a6c0881eb.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-19768",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 116500,
         "stock": 10,
-        "image": "/images/catalog/wc-c47a6c0881eb.webp"
+        "image": "/images/catalog/wc-c47a6c0881eb.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:07.073Z"
@@ -485,71 +492,77 @@
       {
         "id": "var-wc-16487",
         "sku": "MD-SAMSUN-1",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "8GB",
         "price": 45000,
         "salePrice": 44500,
         "stock": 0,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-16686",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 52000,
         "stock": 10,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-16836",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 49500,
         "stock": 0,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-16837",
         "sku": "MD-SAMSUN-4",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "8GB",
         "price": 45000,
         "salePrice": 44500,
         "stock": 0,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-16838",
         "sku": "MD-SAMSUN-5",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 50000,
         "stock": 10,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-16839",
         "sku": "MD-SAMSUN-6",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 50000,
         "salePrice": 44500,
         "stock": 0,
-        "image": "/images/catalog/wc-9c5658a8152d.webp"
+        "image": "/images/catalog/wc-9c5658a8152d.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:07.555Z"
@@ -588,46 +601,50 @@
       {
         "id": "var-wc-16512",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 43000,
         "stock": 10,
-        "image": "/images/catalog/wc-b6ee8be29627.webp"
+        "image": "/images/catalog/wc-b6ee8be29627.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-16545",
         "sku": "MD-SAMSUN-2",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 40000,
         "stock": 10,
-        "image": "/images/catalog/wc-b6ee8be29627.webp"
+        "image": "/images/catalog/wc-b6ee8be29627.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-16546",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 40000,
         "stock": 10,
-        "image": "/images/catalog/wc-b6ee8be29627.webp"
+        "image": "/images/catalog/wc-b6ee8be29627.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-18313",
         "sku": "MD-SAMSUN-4",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 40000,
         "stock": 10,
-        "image": "/images/catalog/wc-b6ee8be29627.webp"
+        "image": "/images/catalog/wc-b6ee8be29627.webp",
+        "warranty": "Dubai"
       }
     ],
     "createdAt": "2026-12-10T02:12:08.061Z"
@@ -666,13 +683,14 @@
       {
         "id": "var-wc-17421",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 37000,
         "stock": 10,
-        "image": "/images/catalog/wc-db6e842e3bc1.webp"
+        "image": "/images/catalog/wc-db6e842e3bc1.webp",
+        "warranty": "Dubai"
       }
     ],
     "createdAt": "2026-12-10T02:12:08.547Z"
@@ -893,46 +911,50 @@
       {
         "id": "var-wc-17998",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 130500,
         "stock": 10,
-        "image": "/images/catalog/wc-90548ef8ab73.webp"
+        "image": "/images/catalog/wc-90548ef8ab73.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-18000",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 150000,
         "stock": 10,
-        "image": "/images/catalog/wc-90548ef8ab73.webp"
+        "image": "/images/catalog/wc-90548ef8ab73.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24340",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 130000,
         "stock": 10,
-        "image": "/images/catalog/wc-90548ef8ab73.webp"
+        "image": "/images/catalog/wc-90548ef8ab73.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-24341",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 151000,
         "stock": 10,
-        "image": "/images/catalog/wc-90548ef8ab73.webp"
+        "image": "/images/catalog/wc-90548ef8ab73.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:09.764Z"
@@ -971,46 +993,50 @@
       {
         "id": "var-wc-18146",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 50500,
         "stock": 10,
-        "image": "/images/catalog/wc-dec84cc454b5.webp"
+        "image": "/images/catalog/wc-dec84cc454b5.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-18315",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 51500,
         "stock": 10,
-        "image": "/images/catalog/wc-dec84cc454b5.webp"
+        "image": "/images/catalog/wc-dec84cc454b5.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24348",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 47500,
         "stock": 10,
-        "image": "/images/catalog/wc-dec84cc454b5.webp"
+        "image": "/images/catalog/wc-dec84cc454b5.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-14-3",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 41000,
         "stock": 10,
-        "image": "/images/catalog/wc-dec84cc454b5.webp"
+        "image": "/images/catalog/wc-dec84cc454b5.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:09.951Z"
@@ -1049,46 +1075,50 @@
       {
         "id": "var-wc-18158",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 58000,
         "stock": 10,
-        "image": "/images/catalog/wc-3e9795d520b3.webp"
+        "image": "/images/catalog/wc-3e9795d520b3.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-18316",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 65000,
         "stock": 10,
-        "image": "/images/catalog/wc-3e9795d520b3.webp"
+        "image": "/images/catalog/wc-3e9795d520b3.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24351",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 56500,
         "stock": 10,
-        "image": "/images/catalog/wc-3e9795d520b3.webp"
+        "image": "/images/catalog/wc-3e9795d520b3.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-15-3",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "8GB",
         "price": 46500,
         "stock": 10,
-        "image": "/images/catalog/wc-3e9795d520b3.webp"
+        "image": "/images/catalog/wc-3e9795d520b3.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:10.140Z"
@@ -1128,58 +1158,63 @@
       {
         "id": "var-wc-18308",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 37000,
         "stock": 10,
-        "image": "/images/catalog/wc-aa209d8c53f8.webp"
+        "image": "/images/catalog/wc-aa209d8c53f8.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-18440",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 30000,
         "stock": 10,
-        "image": "/images/catalog/wc-aa209d8c53f8.webp"
+        "image": "/images/catalog/wc-aa209d8c53f8.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-18441",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "4GB",
         "price": 25000,
         "stock": 10,
-        "image": "/images/catalog/wc-aa209d8c53f8.webp"
+        "image": "/images/catalog/wc-aa209d8c53f8.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-18442",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 38000,
         "salePrice": 34300,
         "stock": 10,
-        "image": "/images/catalog/wc-aa209d8c53f8.webp"
+        "image": "/images/catalog/wc-aa209d8c53f8.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-19191",
         "sku": "MD-SAMSUN-5",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "4GB",
         "price": 23800,
         "stock": 10,
-        "image": "/images/catalog/wc-aa209d8c53f8.webp"
+        "image": "/images/catalog/wc-aa209d8c53f8.webp",
+        "warranty": "Dubai"
       }
     ],
     "createdAt": "2026-12-10T02:12:10.617Z"
@@ -1218,46 +1253,50 @@
       {
         "id": "var-wc-19314",
         "sku": "MD-SAMSUN-1",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 187500,
         "stock": 10,
-        "image": "/images/catalog/wc-463c69487acb.webp"
+        "image": "/images/catalog/wc-463c69487acb.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-19315",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 213500,
         "stock": 10,
-        "image": "/images/catalog/wc-463c69487acb.webp"
+        "image": "/images/catalog/wc-463c69487acb.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24337",
         "sku": "MD-SAMSUN-3",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "12GB",
         "price": 194900,
         "stock": 10,
-        "image": "/images/catalog/wc-463c69487acb.webp"
+        "image": "/images/catalog/wc-463c69487acb.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-24338",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "512GB",
         "ram": "12GB",
         "price": 223000,
         "stock": 10,
-        "image": "/images/catalog/wc-463c69487acb.webp"
+        "image": "/images/catalog/wc-463c69487acb.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:10.786Z"
@@ -1431,46 +1470,50 @@
       {
         "id": "var-wc-20164",
         "sku": "MD-SAMSUN-1",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 35500,
         "stock": 10,
-        "image": "/images/catalog/wc-49b39f605914.webp"
+        "image": "/images/catalog/wc-49b39f605914.webp",
+        "warranty": "East Africa"
       },
       {
         "id": "var-wc-20165",
         "sku": "MD-SAMSUN-2",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 40500,
         "stock": 10,
-        "image": "/images/catalog/wc-49b39f605914.webp"
+        "image": "/images/catalog/wc-49b39f605914.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24349",
         "sku": "MD-SAMSUN-3",
-        "colorName": "Dubai",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "128GB",
         "ram": "6GB",
         "price": 36500,
         "stock": 10,
-        "image": "/images/catalog/wc-49b39f605914.webp"
+        "image": "/images/catalog/wc-49b39f605914.webp",
+        "warranty": "Dubai"
       },
       {
         "id": "var-wc-24350",
         "sku": "MD-SAMSUN-4",
-        "colorName": "East Africa",
+        "colorName": "Standard",
         "colorHex": "#1F2937",
         "storage": "256GB",
         "ram": "8GB",
         "price": 42500,
         "stock": 10,
-        "image": "/images/catalog/wc-49b39f605914.webp"
+        "image": "/images/catalog/wc-49b39f605914.webp",
+        "warranty": "East Africa"
       }
     ],
     "createdAt": "2026-12-10T02:12:11.523Z"

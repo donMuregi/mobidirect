@@ -114,6 +114,7 @@ export function calculateAuthoritativeOrder(
       colorHex: variation.colorHex,
       storage: variation.storage,
       ram: variation.ram,
+      warranty: variation.warranty,
       image: variation.image,
       unitPrice,
       originalPrice,

@@ -51,11 +51,18 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
     return ['8GB', '12GB'];
   }, [product.variations, product.category]);
 
+  const uniqueWarranties = useMemo(() => {
+    return Array.from(
+      new Set(product.variations.map((v) => v.warranty).filter((w): w is string => Boolean(w)))
+    );
+  }, [product.variations]);
+
   const [selectedColor, setSelectedColor] = useState(product.variations[0].colorName);
   const [selectedStorage, setSelectedStorage] = useState(product.variations[0].storage);
   const [selectedRam, setSelectedRam] = useState(
     product.variations[0].ram || (product.category === 'accessories' ? '' : '8GB')
   );
+  const [selectedWarranty, setSelectedWarranty] = useState(product.variations[0].warranty || '');
   const [quantity, setQuantity] = useState(1);
   const [activeDetailTab, setActiveDetailTab] = useState<'description' | 'specs'>('description');
 
@@ -65,9 +72,18 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
       (v) =>
         v.colorName === selectedColor &&
         v.storage === selectedStorage &&
-        (!selectedRam || !v.ram || v.ram === selectedRam)
+        (!selectedRam || !v.ram || v.ram === selectedRam) &&
+        (!selectedWarranty || !v.warranty || v.warranty === selectedWarranty)
     );
     if (exactAll) return exactAll;
+
+    const exactStorageWarranty = product.variations.find(
+      (v) =>
+        v.storage === selectedStorage &&
+        (!selectedWarranty || v.warranty === selectedWarranty) &&
+        (!selectedRam || !v.ram || v.ram === selectedRam)
+    );
+    if (exactStorageWarranty) return exactStorageWarranty;
 
     const exactColorStorage = product.variations.find(
       (v) => v.colorName === selectedColor && v.storage === selectedStorage
@@ -75,11 +91,12 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
     if (exactColorStorage) return exactColorStorage;
 
     return (
+      product.variations.find((v) => selectedWarranty && v.warranty === selectedWarranty) ||
       product.variations.find((v) => v.storage === selectedStorage) ||
       product.variations.find((v) => v.colorName === selectedColor) ||
       product.variations[0]
     );
-  }, [product.variations, selectedColor, selectedStorage, selectedRam]);
+  }, [product.variations, selectedColor, selectedStorage, selectedRam, selectedWarranty]);
 
   const handleSelectColor = (colorName: string) => {
     setSelectedColor(colorName);
@@ -94,23 +111,57 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
 
   const handleSelectStorage = (storage: string) => {
     setSelectedStorage(storage);
-    const hasCurrentColor = product.variations.some(
-      (v) => v.colorName === selectedColor && v.storage === storage
-    );
-    if (!hasCurrentColor) {
-      const firstForStorage = product.variations.find((v) => v.storage === storage);
-      if (firstForStorage) setSelectedColor(firstForStorage.colorName);
+    const matching =
+      product.variations.find(
+        (v) =>
+          v.storage === storage &&
+          (!selectedWarranty || v.warranty === selectedWarranty) &&
+          (!selectedRam || !v.ram || v.ram === selectedRam)
+      ) ||
+      product.variations.find(
+        (v) => v.storage === storage && (!selectedWarranty || v.warranty === selectedWarranty)
+      ) ||
+      product.variations.find((v) => v.storage === storage);
+    if (matching) {
+      setSelectedColor(matching.colorName);
+      if (matching.ram) setSelectedRam(matching.ram);
+      if (matching.warranty) setSelectedWarranty(matching.warranty);
     }
   };
 
   const handleSelectRam = (ram: string) => {
     setSelectedRam(ram);
-    const matching = product.variations.find(
-      (v) => v.ram === ram && v.storage === selectedStorage
-    ) || product.variations.find((v) => v.ram === ram);
+    const matching =
+      product.variations.find(
+        (v) =>
+          v.ram === ram &&
+          v.storage === selectedStorage &&
+          (!selectedWarranty || v.warranty === selectedWarranty)
+      ) ||
+      product.variations.find((v) => v.ram === ram && v.storage === selectedStorage) ||
+      product.variations.find((v) => v.ram === ram);
     if (matching) {
       setSelectedStorage(matching.storage);
       setSelectedColor(matching.colorName);
+      if (matching.warranty) setSelectedWarranty(matching.warranty);
+    }
+  };
+
+  const handleSelectWarranty = (warranty: string) => {
+    setSelectedWarranty(warranty);
+    const matching =
+      product.variations.find(
+        (v) =>
+          v.warranty === warranty &&
+          v.storage === selectedStorage &&
+          (!selectedRam || !v.ram || v.ram === selectedRam)
+      ) ||
+      product.variations.find((v) => v.warranty === warranty && v.storage === selectedStorage) ||
+      product.variations.find((v) => v.warranty === warranty);
+    if (matching) {
+      setSelectedStorage(matching.storage);
+      setSelectedColor(matching.colorName);
+      if (matching.ram) setSelectedRam(matching.ram);
     }
   };
 
@@ -355,7 +406,33 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             </div>
           )}
 
-          {/* VARIATION 3: Color (Matching Wide Rounded-Rectangle Grid with Color Dot) */}
+          {/* VARIATION 3: Warranty (Wide Rounded-Rectangle Grid — no color dots) */}
+          {uniqueWarranties.length > 0 && (
+            <div className="mt-5">
+              <span className="mb-2.5 block text-sm font-extrabold text-slate-900">Warranty</span>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {uniqueWarranties.map((warranty) => {
+                  const isSelected = warranty === activeVariation.warranty;
+                  return (
+                    <button
+                      key={warranty}
+                      type="button"
+                      onClick={() => handleSelectWarranty(warranty)}
+                      className={`rounded-xl border px-4 py-3.5 text-center text-sm font-bold transition-all ${
+                        isSelected
+                          ? 'border-slate-900 bg-[#F3F4F6] text-slate-900 ring-1 ring-slate-900'
+                          : 'border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-slate-800'
+                      }`}
+                    >
+                      {warranty}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* VARIATION 4: Color (Matching Wide Rounded-Rectangle Grid with Color Dot) */}
           {uniqueColors.length > 1 && (
             <div className="mt-5">
               <span className="mb-2.5 block text-sm font-extrabold text-slate-900">Color</span>
@@ -446,7 +523,14 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
           {/* WhatsApp Direct Order Button */}
           <a
             href={buildWhatsAppUrl(
-              `Hi MobiDirect, I want to order ${quantity}x ${product.name} (${activeVariation.colorName}, ${activeVariation.storage}${selectedRam ? `, ${selectedRam} RAM` : ''}) at ${formatCurrency(displayPrice)} each.`
+              `Hi MobiDirect, I want to order ${quantity}x ${product.name} (${[
+                activeVariation.colorName !== 'Standard' ? activeVariation.colorName : '',
+                activeVariation.storage,
+                selectedRam ? `${selectedRam} RAM` : '',
+                activeVariation.warranty ? `${activeVariation.warranty} Warranty` : '',
+              ]
+                .filter(Boolean)
+                .join(', ')}) at ${formatCurrency(displayPrice)} each.`
             )}
             target="_blank"
             rel="noopener noreferrer"

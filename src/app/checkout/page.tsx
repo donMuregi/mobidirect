@@ -129,7 +129,14 @@ function CheckoutContent() {
                   <div>
                     <p className="font-bold text-slate-900">{item.name}</p>
                     <p className="text-xs text-slate-500">
-                      {item.colorName} · {item.storage} × {item.quantity}
+                      {[
+                        item.colorName && item.colorName !== 'Standard' ? item.colorName : '',
+                        item.storage,
+                        item.warranty ? `${item.warranty} Warranty` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}{' '}
+                      × {item.quantity}
                     </p>
                   </div>
                   <span className="font-bold text-[#003B73]">
@@ -458,7 +465,14 @@ function CheckoutContent() {
                   <div className="flex-1 min-w-0">
                     <p className="truncate text-sm font-bold text-slate-900">{item.name}</p>
                     <p className="text-xs text-slate-500">
-                      {item.colorName} · {item.storage} × {item.quantity}
+                      {[
+                        item.colorName && item.colorName !== 'Standard' ? item.colorName : '',
+                        item.storage,
+                        item.warranty ? `${item.warranty} Warranty` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}{' '}
+                      × {item.quantity}
                     </p>
                   </div>
                   <span className="text-sm font-extrabold text-[#003B73]">

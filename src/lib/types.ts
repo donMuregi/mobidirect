@@ -61,6 +61,7 @@ export interface ProductVariation {
   colorHex: string;
   storage: string;
   ram?: string;
+  warranty?: string;
   price: number;
   salePrice?: number;
   stock: number;
@@ -119,6 +120,7 @@ export interface CartItem {
   colorHex: string;
   storage: string;
   ram?: string;
+  warranty?: string;
   image: string;
   unitPrice: number;
   originalPrice?: number;
