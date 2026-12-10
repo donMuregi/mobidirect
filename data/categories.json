@@ -33,5 +33,12 @@
     "name": "Redmi Smartphones",
     "description": "Redmi Phones in Kenya",
     "image": "/images/uploads/migrated-b8d221042f32.webp"
+  },
+  {
+    "id": "cat-apple",
+    "slug": "apple-iphones",
+    "name": "Apple iPhones",
+    "description": "Apple iPhones in Kenya",
+    "image": "/images/products/iphone-17-pro-titanium.jpg"
   }
 ]

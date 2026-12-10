@@ -38,7 +38,7 @@
       "title": "Galaxy S26 Series",
       "subtitle": "Insurance Available",
       "image": "/images/uploads/migrated-f859295e4d64.webp",
-      "href": "/product/samsung-galaxy-s25-ultra",
+      "href": "/product/samsung-galaxy-s26-ultra-5g",
       "theme": "soft-blue"
     },
     {
@@ -48,7 +48,7 @@
       "title": "Galaxy Z Fold 8 Ultra",
       "subtitle": "Insurance Available",
       "image": "/images/uploads/migrated-710833c3837c.webp",
-      "href": "/product/samsung-galaxy-z-fold-7",
+      "href": "/product/samsung-galaxy-z-fold-8-ultra",
       "theme": "light-gray"
     },
     {
@@ -58,7 +58,7 @@
       "title": "Tecno Spark 50 Pro",
       "subtitle": "Up to 15% OFF",
       "image": "/images/uploads/migrated-f3086dce71e8.webp",
-      "href": "/shop",
+      "href": "/product/tecno-spark-50-pro-128gb-4gb-ram",
       "theme": "soft-blue"
     },
     {
@@ -73,30 +73,28 @@
     }
   ],
   "hotDealProductIds": [
-    "prod-mobipods-pro-anc",
-    "prod-iphone-17-pro"
+    "prod-wc-1659",
+    "prod-wc-1668",
+    "prod-wc-16486"
   ],
   "hotDealBadgeText": "Only today, 25% discount",
   "bestsellerProductIds": [
-    "prod-iphone-17-pro",
-    "prod-iphone-17-pro-max",
-    "prod-galaxy-s25-ultra",
-    "prod-galaxy-z-fold-7",
-    "prod-pixel-10-pro",
-    "prod-iphone-17",
-    "prod-nothing-phone-3",
-    "prod-pixel-10a",
-    "prod-mobipods-pro-anc"
+    "prod-wc-1668",
+    "prod-wc-10316",
+    "prod-wc-17935",
+    "prod-wc-18145",
+    "prod-wc-18153",
+    "prod-wc-18618",
+    "prod-wc-19135",
+    "prod-wc-19136",
+    "prod-wc-19137",
+    "prod-wc-24299"
   ],
   "flashSaleProductIds": [
-    "prod-iphone-17-pro",
-    "prod-galaxy-s25-ultra",
-    "prod-galaxy-z-fold-7",
-    "prod-pixel-10-pro",
-    "prod-nothing-phone-3",
-    "prod-iphone-17-pro-max",
-    "prod-mobipods-pro-anc",
-    "prod-iphone-17"
+    "prod-wc-1659",
+    "prod-wc-1668",
+    "prod-wc-16486",
+    "prod-wc-18304"
   ],
   "promoBanner": {
     "enabled": true,
