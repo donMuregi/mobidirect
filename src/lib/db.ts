@@ -110,7 +110,7 @@ export const SEED_HOMEPAGE_SETTINGS: HomepageSettings = {
     eyebrow: 'LIMITED TIME UPGRADE OFFER',
     title: 'Trade Up to Titanium Flagships',
     subtitle:
-      'Get instant savings on unlocked Apple, Samsung, and Google Pixel flagships with 2-year official MobiDirect warranty.',
+      'Get instant savings on genuine Apple, Samsung, and flagship smartphones with official MobiDirect warranty.',
     ctaText: 'Explore Flagship Deals',
     ctaHref: '/shop?category=flagships',
     image: '/images/hero-flagships.jpg',
@@ -130,7 +130,7 @@ export const SEED_CATEGORIES: Category[] = [
     id: 'cat-smartphones',
     slug: 'smartphones',
     name: 'Smartphones',
-    description: 'Everyday unlocked smartphones',
+    description: 'Everyday smartphones',
     image: '/images/products/iphone-17-blue.jpg',
   },
   {

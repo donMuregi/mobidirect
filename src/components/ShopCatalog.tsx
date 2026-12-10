@@ -137,7 +137,7 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
               : 'Shop All Smartphones'}
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Showing <strong className="text-slate-900">{filtered.length}</strong> unlocked devices
+            Showing <strong className="text-slate-900">{filtered.length}</strong> devices
           </p>
         </div>
 

@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'MobiDirect — Smart Devices. Smarter Access.',
   description:
-    'Premium smartphone ecommerce store featuring unlocked flagships, foldables, live flash deals, and flexible variations.',
+    'Premium smartphone ecommerce store featuring genuine flagships, foldables, live flash deals, and flexible variations.',
 };
 
 export default function RootLayout({

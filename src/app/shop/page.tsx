@@ -8,7 +8,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Shop Smartphones — MobiDirect Kenya',
   description:
-    'Browse factory-unlocked smartphones, flagships, foldables, and flash deals in Kenya at MobiDirect.',
+    'Browse genuine smartphones, flagships, foldables, and flash deals in Kenya at MobiDirect.',
 };
 
 export default async function ShopPage() {

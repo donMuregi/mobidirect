@@ -583,7 +583,7 @@ export function HomeStorefront({ products, categories, settings }: HomeStorefron
                 <span className="text-[#E84C0E]">Flash Sales</span> & Special Offers
               </h2>
               <p className="text-xs font-medium text-slate-500">
-                Limited-time markdowns on unlocked flagships & audio gear
+                Limited-time markdowns on genuine flagships & smartphones
               </p>
             </div>
 

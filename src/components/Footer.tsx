@@ -53,7 +53,7 @@ export function Footer() {
         <div className="space-y-4">
           <BrandLogo showTagline />
           <p className="text-sm leading-relaxed text-slate-500">
-            MobiDirect is your trusted destination for unlocked flagship smartphones, foldables, and precision audio accessories with rapid nationwide delivery.
+            MobiDirect is your trusted destination for genuine flagship smartphones, foldables, and precision accessories with rapid nationwide delivery.
           </p>
         </div>
 

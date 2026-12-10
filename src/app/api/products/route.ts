@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
       name: body.name,
       brand: body.brand,
       category: body.category,
-      description: body.description || 'Premium unlocked device from MobiDirect.',
+      description: body.description || 'Premium genuine device from MobiDirect.',
       longDescription: body.longDescription || undefined,
       specs: {
         display: body.specs?.display || '6.5" OLED 120Hz',

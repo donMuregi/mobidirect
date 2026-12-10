@@ -204,7 +204,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
       bullets.push({ label: 'Cameras', value: product.specs.camera });
     }
     if (product.category !== 'accessories') {
-      bullets.push({ label: 'Network', value: '5G, 4G LTE, Unlocked' });
+      bullets.push({ label: 'Network', value: '5G, 4G LTE' });
     }
     if (product.specs.battery) {
       bullets.push({ label: 'Battery', value: product.specs.battery });
@@ -600,7 +600,7 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             </h2>
             <div className="whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-[15px]">
               {product.longDescription ||
-                `${product.description}\n\nBuilt by ${product.brand} for everyday speed, photography excellence, and lasting durability, the ${product.name} features a ${product.specs.display} display powered by ${product.specs.chip}. Capture sharp, vibrant detail in any lighting condition with ${product.specs.camera}, and stay powered all day with ${product.specs.battery}.\n\nEvery ${product.name} sold at MobiDirect is 100% genuine, factory unlocked for all networks, and includes our official 2-year warranty with fast nationwide delivery.`}
+                `${product.description}\n\nBuilt by ${product.brand} for everyday speed, photography excellence, and lasting durability, the ${product.name} features a ${product.specs.display} display powered by ${product.specs.chip}. Capture sharp, vibrant detail in any lighting condition with ${product.specs.camera}, and stay powered all day with ${product.specs.battery}.\n\nEvery ${product.name} sold at MobiDirect is 100% genuine, works on all networks, and includes our official warranty with fast nationwide delivery.`}
             </div>
           </div>
         ) : (
