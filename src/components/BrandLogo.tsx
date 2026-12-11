@@ -4,15 +4,26 @@ import Link from 'next/link';
 interface BrandLogoProps {
   compact?: boolean;
   showTagline?: boolean;
+  variant?: 'default' | 'light';
+  stacked?: boolean;
 }
 
-export function BrandLogo({ compact = false, showTagline = false }: BrandLogoProps) {
+export function BrandLogo({
+  compact = false,
+  showTagline = false,
+  variant = 'default',
+  stacked = false,
+}: BrandLogoProps) {
+  const isLight = variant === 'light';
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5 group select-none">
+    <Link
+      href="/"
+      className={`inline-flex ${stacked ? 'flex-col items-center gap-1.5 text-center' : 'items-center gap-2.5'} group select-none`}
+    >
       {/* Smartphone + Orbit Swoosh Mark inspired by MobiPlan brand identity */}
       <svg
-        width={compact ? 34 : 40}
-        height={compact ? 34 : 40}
+        width={compact ? 34 : stacked ? 54 : 40}
+        height={compact ? 34 : stacked ? 54 : 40}
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -43,37 +54,47 @@ export function BrandLogo({ compact = false, showTagline = false }: BrandLogoPro
           width="26"
           height="50"
           rx="6"
-          stroke="url(#md-frame)"
+          stroke={isLight ? '#FFFFFF' : 'url(#md-frame)'}
           strokeWidth="3.2"
-          fill="#FFFFFF"
+          fill={isLight ? 'transparent' : '#FFFFFF'}
         />
         {/* Dynamic island notch */}
-        <rect x="28" y="11" width="8" height="2.4" rx="1.2" fill="#E84C0E" />
+        <rect x="28" y="11" width="8" height="2.4" rx="1.2" fill={isLight ? '#FFFFFF' : '#E84C0E'} />
         {/* Upper orbit swoosh */}
         <path
           d="M8 34C10 22 30 14 56 14C37 18 19 25 14 35C11 36 8 35.5 8 34Z"
-          fill="url(#md-swoosh-top)"
+          fill={isLight ? '#FFFFFF' : 'url(#md-swoosh-top)'}
         />
         {/* Cyan inner accent */}
         <path
           d="M13 33C18 24 33 18 52 16C36 20 22 26 17 34Z"
-          fill="#00AEEF"
-          opacity="0.9"
+          fill={isLight ? '#FFFFFF' : '#00AEEF'}
+          opacity={isLight ? '0.6' : '0.9'}
         />
         {/* Lower orbit swoosh */}
         <path
           d="M56 30C54 42 34 50 8 50C27 46 45 39 50 29C53 28 56 28.5 56 30Z"
-          fill="url(#md-swoosh-bot)"
+          fill={isLight ? '#FFFFFF' : 'url(#md-swoosh-bot)'}
         />
       </svg>
 
-      <div className="flex flex-col leading-none">
+      <div className={`flex flex-col leading-none ${stacked ? 'items-center' : ''}`}>
         <span className={`${compact ? 'text-xl' : 'text-[23px]'} font-extrabold tracking-tight`}>
-          <span className="text-[#E84C0E]">MOBI</span>
-          <span className="text-[#003B73]">DIRECT</span>
+          {isLight ? (
+            <span className="text-white">MOBIDIRECT</span>
+          ) : (
+            <>
+              <span className="text-[#E84C0E]">MOBI</span>
+              <span className="text-[#003B73]">DIRECT</span>
+            </>
+          )}
         </span>
         {showTagline && (
-          <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+          <span
+            className={`mt-1 text-[9px] font-semibold tracking-wider uppercase ${
+              isLight ? 'text-slate-300' : 'text-slate-500'
+            }`}
+          >
             Smart Devices. Smarter Access.
           </span>
         )}
